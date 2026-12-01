@@ -2,19 +2,7 @@
 
 
 
-!\[React](https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=white)
 
-!\[TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript\&logoColor=white)
-
-!\[Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs\&logoColor=white)
-
-!\[PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql\&logoColor=white)
-
-!\[Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma\&logoColor=white)
-
-!\[Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker\&logoColor=white)
-
-!\[Swagger](https://img.shields.io/badge/Swagger-85EA2D?logo=swagger\&logoColor=black)
 
 
 
