@@ -1,0 +1,152 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum ProjectRequestStatus {
+  SUBMITTED
+  IN_REVIEW
+  QUOTED
+  ACCEPTED
+  REJECTED
+  CONVERTED
+}
+
+enum OrderStatus {
+  PENDING
+  AWAITING_PAYMENT
+  PAID
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum OrderType {
+  CATALOG
+  CUSTOM_PROJECT
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  DECLINED
+  FAILED
+  CANCELLED
+  EXPIRED
+  REFUNDED
+}
+
+enum PaymentProvider {
+  JUNTOS_SE_FAZ
+}
+
+model Customer {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         UserRole @default(USER)
+
+  orders          Order[]
+  projectRequests ProjectRequest[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Service {
+  id          String  @id @default(uuid())
+  name        String
+  description String
+  priceCents  Int
+  isActive    Boolean @default(true)
+
+  orderItems OrderItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ProjectRequest {
+  id               String               @id @default(uuid())
+  title            String
+  description      String
+  requirements     String?
+  budgetCents      Int?
+  quotedPriceCents Int?
+  status           ProjectRequestStatus @default(SUBMITTED)
+
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+  order Order?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Order {
+  id         String      @id @default(uuid())
+  type       OrderType
+  status     OrderStatus @default(PENDING)
+  totalCents Int
+
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+  projectRequestId String?         @unique
+  projectRequest   ProjectRequest? @relation(fields: [projectRequestId], references: [id], onDelete: Restrict)
+
+  items    OrderItem[]
+  payments Payment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model OrderItem {
+  id             String @id @default(uuid())
+  quantity       Int    @default(1)
+  unitPriceCents Int
+  serviceName    String
+
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+}
+
+model Payment {
+  id            String          @id @default(uuid())
+  provider      PaymentProvider
+  externalId    String?         @unique
+  status        PaymentStatus   @default(PENDING)
+  amountCents   Int
+  paymentMethod String?
+
+  // Dados retornados pelo gateway
+  pixCode       String?
+  gatewayStatus String?
+  simulated     Boolean?
+
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([orderId])
+  @@index([status])
+}
