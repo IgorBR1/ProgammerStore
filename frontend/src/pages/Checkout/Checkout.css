@@ -1,0 +1,58 @@
+.checkout.page{
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.checkout.card{
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.checkout.title {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.checkout-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 14px;
+}
+.checkout-description {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.checkout-icon{
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+}
+
+.checkout-button {
+    background-color: var(--primary);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font-mono);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.checkout-button:hover {
+    background-color: var(--primary-hover);
+    color: var(--background);
+}
+
+.checkout-link {
+    color: var(--text-secondary);
+    transition: color 0.2s;
+}
+
+.checkout-link:hover {
+    color: var(--primary-hover);
+}
+
+.checkout-quantity {
+    color: var(--text-secondary);
+}

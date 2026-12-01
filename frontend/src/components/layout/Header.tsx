@@ -2,17 +2,19 @@
 import {
   ShoppingCart,
   LogOut,
-  Code2,
   History,
   Store,
   FolderCode,
   ShieldCheck,
+  MessageCircleCode,
 } from "lucide-react";
 
 import { NavLink, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../../contexts/AuthContext";
 import { useCart } from "../../contexts/CartContext";
+import "./Header.css";
+
 
 export default function Header() {
   const { user, logout } = useAuth();
@@ -26,39 +28,32 @@ export default function Header() {
     navigate("/login", { replace: true });
   }
 
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition ${
-      isActive
-        ? "bg-slate-800 text-emerald-400"
-        : "text-slate-300 hover:bg-slate-800 hover:text-emerald-400"
-    }`;
 
   return (
-    <header className="border-b border-slate-800 bg-slate-900">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+    <header className="header">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-1  py-6">
 
-        {/* Logo */}
         <button
           onClick={() => navigate("/catalog")}
           className="flex items-center gap-3"
         >
-          <div className="rounded-lg bg-emerald-500 p-2 text-slate-950">
-            <Code2 size={24} />
+          <div className="rounded-lg --primary flex h-10 w-10 items-center justify-center  text-emerald-400 transition hover:bg-primary-hover">
+            <MessageCircleCode size={24} />
           </div>
 
-          <span className="text-xl font-bold text-white">
+          <span className="text-xl font-bold --primary transition hover:text-emerald-400">
             ProgammerStore
           </span>
         </button>
 
-        {/* Navegação */}
         <nav className="flex flex-wrap items-center gap-2">
 
           <NavLink
             to="/catalog"
-            className={linkClass}
             title="Catálogo"
             aria-label="Catálogo"
+            className="link flex items-center gap-2 rounded-lg px-3 py-2 text-sm"
+
           >
             <Store size={18} />
             <span className="hidden sm:inline">
@@ -68,8 +63,9 @@ export default function Header() {
 
           <NavLink
             to="/projects"
-            className={linkClass}
             title="Projetos personalizados"
+            className="link flex items-center gap-2 rounded-lg px-3 py-2 text-sm"
+
             aria-label="Projetos personalizados"
           >
             <FolderCode size={18} />
@@ -80,8 +76,9 @@ export default function Header() {
 
           <NavLink
             to="/history"
-            className={linkClass}
             title="Histórico"
+            className="link flex items-center gap-2 rounded-lg px-3 py-2 text-sm"
+
             aria-label="Histórico"
           >
             <History size={18} />
@@ -92,9 +89,8 @@ export default function Header() {
 
           <NavLink
             to="/cart"
-            className={({ isActive }) =>
-              `${linkClass({ isActive })} relative`
-            }
+       className="link flex items-center gap-2 rounded-lg px-3 py-2 text-sm"
+
             title="Carrinho"
             aria-label="Carrinho"
           >
@@ -105,17 +101,17 @@ export default function Header() {
             </span>
 
             {totalItems > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-500 px-1 text-xs font-bold text-slate-950">
+              <span className="cart-badge ml-1 rounded-full bg-green-500 px-2 py-0.5 text-xs font-bold text-white">
                 {totalItems}
               </span>
             )}
           </NavLink>
 
-          {/* Acesso exclusivo do administrador */}
           {isAdmin && (
             <NavLink
               to="/admin"
-              className={linkClass}
+              className="link flex items-center gap-2 rounded-lg px-3 py-2 text-sm"
+
               title="Painel administrativo"
               aria-label="Painel administrativo"
             >
@@ -128,7 +124,6 @@ export default function Header() {
           )}
         </nav>
 
-        {/* Usuário e logout */}
         <div className="flex items-center gap-3">
 
           <div className="hidden text-right md:block">

@@ -1,0 +1,122 @@
+.cart-page{
+    background-color: var(--background);
+    color: var(--text);
+    
+}
+
+.cart-card{
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.cart-title {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.cart-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.cart-description {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.cart-icon{
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+}
+
+.cart-button {
+    background-color: var(--primary);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font-mono);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.cart-button:hover {
+    background-color: var(--primary-hover);
+    color: var(--background);
+}
+
+.cart-link {
+    color: var(--text-secondary);
+    transition: color 0.2s;
+}
+
+.cart-link:hover {
+    color: var(--primary-hover);
+}
+
+.cart-text {
+    color: var(--text-secondary);
+}
+
+.cart-price {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.cart-item-title {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+    overflow-wrap: anywhere;
+}
+
+.cart-divider {
+    border-top: 1px solid var(--border);
+}
+
+.cart-quantity {
+    color: var(--text);
+    font-family: var(--font-mono);
+}
+
+.cart-quantity-button {
+    background-color: var(--background);
+    color: var(--primary-hover);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.cart-quantity-button:hover:not(:disabled) {
+    background-color: var(--primary);
+    color: var(--background);
+}
+
+.cart-quantity-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.cart-remove-button {
+    color: var(--error);
+    transition: opacity 0.2s;
+}
+
+.cart-remove-button:hover {
+    opacity: 0.7;
+}
+
+.cart-summary {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.cart-total {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.cart-empty-icon {
+    color: var(--primary);
+}

@@ -1,0 +1,162 @@
+.project-page {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.project-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.project-title {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+
+
+.project-text {
+    color: var(--text-secondary);
+}
+
+.project-icon {
+    color: var(--primary);
+}
+
+.project-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 14px;
+    font-family: var(--font-mono);
+}
+
+.project-input {
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.project-input:focus {
+    border-color: var(--primary);
+}
+
+.project-input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.project-button {
+    background-color: var(--primary);
+    color: var(--background);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.project-button:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.project-button-secondary {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.project-button-secondary:hover:not(:disabled) {
+    background-color: var(--primary);
+    color: var(--background);
+}
+
+.project-link {
+    color: var(--text-secondary);
+    transition: color 0.2s;
+}
+
+.project-link:hover {
+    color: var(--primary);
+}
+
+.project-loading {
+    color: var(--primary);
+    font-family: var(--font-mono);
+}
+
+
+.project-request-card {
+    background-color: var(--surface);
+    border: 2.5px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s;
+}
+
+.project-request-card:hover {
+    border-color: var(--primary);
+}
+
+.project-request-title {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.project-request-requirements {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.project-request-footer {
+    border-top: 1px solid var(--border);
+}
+
+.project-request-price {
+    color: var(--primary);
+    font-family: var(--font-mono);
+}
+
+.project-request-status {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    border-radius: var(--radius);
+}
+
+/* Feedback */
+
+.project-success {
+    color: var(--success);
+    border: 1px solid var(--success);
+    border-radius: var(--radius);
+    background-color: color-mix(
+        in srgb, var(--success) 8%, transparent
+    );
+}
+
+.project-error {
+    color: var(--error);
+    border: 1px solid var(--error);
+    border-radius: var(--radius);
+    background-color: color-mix(
+        in srgb, var(--error) 8%, transparent
+    );
+}
+
+.project-reject-button {
+    color: var(--error);
+    border: 1px solid var(--error);
+    border-radius: var(--radius);
+    transition: background-color 0.2s;
+}
+
+.project-reject-button:hover:not(:disabled) {
+    background-color: color-mix(
+        in srgb, var(--error) 15%, transparent
+    );
+}

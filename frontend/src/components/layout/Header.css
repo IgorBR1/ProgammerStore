@@ -1,0 +1,24 @@
+.header {
+    background-color: var(--background);
+    border-bottom: 1px solid var(--border);
+}
+
+.link {
+    color: var(--text-secondary);
+    transition: color 0.2s, background-color 0.2s;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.link:hover {
+    color: var(--primary);
+    background-color: var(--surface-hover);
+}
+
+.link.active {
+    color: var(--primary);
+    background-color: var(--surface);
+}
+.header {
+    border-bottom: 1px solid var(--primary);
+}

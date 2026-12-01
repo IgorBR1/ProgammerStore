@@ -1,0 +1,117 @@
+.catalog-page{
+    background-color: var(--background);
+}
+
+.catalog-card{
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+
+.catalog-logo {
+    background-color: var(--primary);
+    color: var(--background);
+    border-radius: var(--radius);
+}
+
+
+.catalog-title {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.catalog-description {
+    color: var(--primary-hover);
+        font-family: var(--font-mono);
+
+}
+
+.catalog-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.catalog-icon{
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+}
+
+.catalog-button {
+    background-color: var(--primary);
+    border-radius: var(--radius);
+    color: var(--primary-hover);
+}
+
+.catalog-button:hover {
+    background-color: var(--primary-hover);
+    color: var(--primary-hover);
+}
+
+.catalog-link {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.catalog-loading {
+    color: var(--primary);
+    font-family: var(--font-mono);
+}
+
+
+
+.catalog-service-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.catalog-service-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+}
+
+.catalog-service-icon {
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+}
+
+.catalog-service-title {
+    color: var(--text);
+    font-family: var(--font-mono);
+}
+
+
+.catalog-service-index {
+    color: var(--primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.catalog-service-footer {
+    border-top: 1px solid var(--border);
+}
+
+.catalog-service-price {
+    color: var(--primary);
+    font-family: var(--font-mono);
+}
+
+.catalog-service-button {
+    background-color: transparent;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    color: var(--primary);
+    font-family: var(--font-mono);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.catalog-service-button:hover {
+    background-color: var(--primary);
+    color: var(--background);
+}

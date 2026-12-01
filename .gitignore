@@ -8,30 +8,12 @@ node_modules/
 
 # Build
 dist/
+dist-ssr/
 build/
+*.tsbuildinfo
 
 # Logs
-*.log
-
-# IDE
-.vscode/
-.idea/
-
-# Operating system
-.DS_Store
-Thumbs.db# Dependencies
-node_modules/
-
-# Environment variables
-.env
-.env.*
-!.env.example
-
-# Build
-dist/
-build/
-
-# Logs
+logs/
 *.log
 
 # IDE
@@ -41,3 +23,9 @@ build/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Prisma generated files
+backend/src/generated/prisma/
+
+# Test coverage
+coverage/

@@ -1,0 +1,83 @@
+.login-page {
+    background-color: var(--background);
+}
+
+.login-card {
+    background-color: var(--card);
+    border: 0.3px solid var(--border-green);
+    border-radius: var(--radius);
+}
+
+.login-logo {
+    color: var(--primary);
+    border-radius: var(--radius);
+}
+
+.login-title {
+    color: var(--primary);
+    font-family: var(--font-mono);
+}
+
+.login-description {
+    color: var(--text-secondary);
+}
+
+.login-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.login-input {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--primary);
+    transition: border-color 0.2s;
+}
+
+.login-input:focus-within {
+    border-color: var(--primary);
+}
+
+.login-input input {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: var(--text);
+    outline: none;
+}
+
+.login-input input::placeholder {
+    color: var(--text-secondary);
+}
+
+.login-button {
+    background-color: var(--primary);
+    color: var(--background);
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.login-button:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.login-link {
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
+.login-error {
+    padding: 12px;
+    color: var(--error);
+    border: 1px solid var(--error);
+    border-radius: var(--radius);
+    font-size: 14px;
+}

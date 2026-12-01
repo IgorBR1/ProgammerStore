@@ -1,10 +1,12 @@
 
 import { useEffect, useState } from "react";
-import { Code2, RefreshCw } from "lucide-react";
+import { Code2 } from "lucide-react";
 
 import Header from "../../components/layout/Header";
 import { getServices, type Service } from "../../services/serviceService";
 import { useCart } from "../../contexts/CartContext";
+import "./Catalog.css";
+
 
 export default function Catalog() {
   const { addItem } = useCart();
@@ -39,98 +41,70 @@ export default function Catalog() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen catalog-page bg-slate-950 text-slate-300">
       <Header />
 
       <main className="mx-auto max-w-7xl px-4 py-10">
         <section className="mb-10">
-          <p className="mb-2 font-medium text-emerald-400">
+          <p className="mb-4 text-xl font-bold catalog-title">
             NOSSOS SERVIÇOS
           </p>
 
-          <h2 className="text-3xl font-bold sm:text-4xl">
+          <h2 className="catalog-subtitle text-3xl font-bold text-slate-100 sm:text-4xl">
             Encontre a solução ideal para seu projeto
           </h2>
 
-          <p className="mt-3 max-w-2xl text-slate-400">
+          <p className="catalog-title mt-2  ">
             Explore nossos serviços de desenvolvimento e escolha
             aqueles que atendem às necessidades do seu projeto.
           </p>
         </section>
 
-        {loading && (
-          <div className="py-20 text-center text-slate-400">
-            Carregando serviços...
+       {!loading && !error && services.length > 0 && (
+  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {services.map((service, index) => (
+      <article
+        key={service.id}
+        className="catalog-service-card flex flex-col p-6 border rounded-lg shadow-md transition hover:shadow-lg"
+      >
+        <div className="mb-5 flex items-center justify-between">
+          <div className="catalog-icon flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-green-800 transition hover:bg-primary-hover">
+            <Code2 size={30} />
           </div>
-        )}
 
-        {error && (
-          <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-5 text-center">
-            <p className="mb-4 text-red-400">{error}</p>
+          <span className="catalog-service-index">
+            Serviço  {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
 
-            <button
-              onClick={loadServices}
-              className="inline-flex items-center gap-2 rounded-lg bg-red-500/20 px-4 py-2 text-sm text-red-300 hover:bg-red-500/30"
-            >
-              <RefreshCw size={16} />
-              Tentar novamente
-            </button>
-          </div>
-        )}
+        <h3 className="catalog-title text-xl font-semibold">
+          {service.name}
+        </h3>
 
-        {!loading && !error && services.length === 0 && (
-          <div className="rounded-xl border border-slate-800 bg-slate-900 p-10 text-center">
-            <Code2 size={40} className="mx-auto mb-4 text-slate-600" />
+        <p className="catalog-description mt-3 flex-1 text-sm leading-6">
+          {service.description}
+        </p>
 
-            <h3 className="text-xl font-semibold">
-              Nenhum serviço disponível
-            </h3>
+        <div className="catalog-service-footer mt-6 pt-5">
+          <p className="catalog-label">
+            INVESTIMENTO
+          </p>
 
-            <p className="mt-2 text-slate-400">
-              Volte mais tarde para conferir nossas opções.
-            </p>
-          </div>
-        )}
+          <p className="catalog-service-price mt-1 text-2xl font-bold">
+            {formatPrice(service.priceCents)}
+          </p>
 
-        {!loading && !error && services.length > 0 && (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <article
-                key={service.id}
-                className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-6 transition hover:-translate-y-1 hover:border-emerald-500/50"
-              >
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
-                  <Code2 size={25} />
-                </div>
-
-                <h3 className="text-xl font-semibold">
-                  {service.name}
-                </h3>
-
-                <p className="mt-3 flex-1 text-sm leading-6 text-slate-400">
-                  {service.description}
-                </p>
-
-                <div className="mt-6 border-t border-slate-800 pt-5">
-                  <p className="text-sm text-slate-500">
-                    Investimento
-                  </p>
-
-                  <p className="mt-1 text-2xl font-bold text-emerald-400">
-                    {formatPrice(service.priceCents)}
-                  </p>
-
-                  <button
-                    onClick={() => addItem(service)}
-                    className="mt-5 w-full rounded-lg bg-emerald-500 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400"
-                  >
-                    Adicionar ao carrinho
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
+          <button
+            onClick={() => addItem(service)}
+            className="catalog-add-to-cart mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-green-800 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-green-600"
+          >
+            + Adicionar ao carrinho
+          </button>
+        </div>
+      </article>
+    ))}
+  </div>
+)}
       </main>
     </div>
   );

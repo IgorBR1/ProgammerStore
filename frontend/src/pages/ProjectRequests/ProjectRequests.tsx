@@ -13,6 +13,7 @@ import {
 
 import Header from "../../components/layout/Header";
 
+
 import {
   createProjectRequest,
   getProjectRequests,
@@ -20,6 +21,7 @@ import {
   type ProjectRequest,
   type ProjectRequestStatus,
 } from "../../services/ProjectRequestService";
+import "./ProjectRequests.css";
 
 const statusLabels: Record<ProjectRequestStatus, string> = {
   SUBMITTED: "Solicitação enviada",
@@ -181,70 +183,63 @@ export default function ProjectRequests() {
   }
 
   const inputClass =
-    "w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-emerald-500 placeholder:text-slate-600";
+    "project-input w-full px-4 py-3";
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+<div className="project-page min-h-screen">
       <Header />
 
-      <main className="mx-auto max-w-6xl px-4 py-10">
-        <button
-          onClick={() => navigate("/catalog")}
-          className="mb-8 flex items-center gap-2 text-slate-400 hover:text-white"
-        >
-          <ArrowLeft size={18} />
-          Voltar ao catálogo
-        </button>
+     <main className="mx-auto max-w-6xl px-4 py-10">
+    <button
+      onClick={() => navigate("/catalog")}
+      className="project-link mb-8 flex items-center gap-2"
+    >
+      <ArrowLeft size={18} />
+      Voltar ao catálogo
+    </button>
 
-        <div className="mb-8">
-          <div className="mb-3 flex items-center gap-3">
-            <Code2 size={30} className="text-emerald-400" />
+    <div className="mb-8">
+      <div className="mb-3 flex items-center gap-3">
+        <Code2 size={30} className="project-icon" />
 
-            <h1 className="text-3xl font-bold">
-              Projetos personalizados
-            </h1>
-          </div>
+        <h1 className="text-3xl font-bold">
+          Projetos personalizados
+        </h1>
+      </div>
 
-          <p className="text-slate-400">
-            Solicite uma solução desenvolvida especialmente
-            para suas necessidades.
-          </p>
-        </div>
+      <p className="project-description">
+        Solicite uma solução desenvolvida especialmente
+        para suas necessidades.
+      </p>
+    </div>
 
-        {error && (
-          <div
-            role="alert"
-            className="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-400"
-          >
-            {error}
-          </div>
-        )}
+    {error && (
+  <div role="alert" className="project-error mb-6 p-4">
+    {error}
+  </div>
+)}
 
-        {success && (
-          <div
-            role="status"
-            className="mb-6 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-400"
-          >
-            {success}
-          </div>
-        )}
+{success && (
+  <div role="status" className="project-success mb-6 p-4">
+    {success}
+  </div>
+)}
 
-        {/* FORMULÁRIO DE SOLICITAÇÃO */}
+<section className="project-card mb-10 p-6">
 
-        <section className="mb-10 rounded-xl border border-slate-800 bg-slate-900 p-6">
-          <h2 className="mb-2 text-xl font-bold">
-            Nova solicitação
-          </h2>
+  <h2 className="project-title mb-2 text-xl font-bold">
+    Nova solicitação
+  </h2>
 
-          <p className="mb-6 text-sm text-slate-400">
-            Descreva seu projeto para receber um orçamento.
-          </p>
+  <p className="project-text mb-6 text-sm">
+    Descreva seu projeto para receber um orçamento.
+  </p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label
                 htmlFor="project-title"
-                className="mb-2 block text-sm text-slate-300"
+                className="project-title"
               >
                 Título do projeto
               </label>
@@ -263,7 +258,7 @@ export default function ProjectRequests() {
             <div>
               <label
                 htmlFor="project-description"
-                className="mb-2 block text-sm text-slate-300"
+                className="project-title"
               >
                 Descrição
               </label>
@@ -284,7 +279,7 @@ export default function ProjectRequests() {
             <div>
               <label
                 htmlFor="project-requirements"
-                className="mb-2 block text-sm text-slate-300"
+                className="project-title"
               >
                 Requisitos (opcional)
               </label>
@@ -304,7 +299,7 @@ export default function ProjectRequests() {
             <div>
               <label
                 htmlFor="project-budget"
-                className="mb-2 block text-sm text-slate-300"
+                className="project-title"
               >
                 Orçamento estimado em R$ (opcional)
               </label>
@@ -327,9 +322,9 @@ export default function ProjectRequests() {
             <button
               type="submit"
               disabled={submitting || loading}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50 sm:w-auto"
+              className="project-button w-full sm:w-auto items-center justifiy-center gap-2 rounded-lg  px-5 py-3 text-sm font-semibold "
             >
-              <Send size={18} />
+              <Send size={15} />
 
               {submitting
                 ? "Enviando..."
@@ -338,16 +333,15 @@ export default function ProjectRequests() {
           </form>
         </section>
 
-        {/* LISTAGEM DE SOLICITAÇÕES */}
 
         <section>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold">
+              <h2 className="project-title text-3xl font-bold">
                 Minhas solicitações
               </h2>
 
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="project-subtitle text-lg text-slate-400">
                 Acompanhe seus projetos e orçamentos.
               </p>
             </div>
@@ -355,10 +349,10 @@ export default function ProjectRequests() {
             <button
               onClick={loadRequests}
               disabled={loading || submitting || respondingId !== null}
-              className="flex items-center gap-2 rounded-lg bg-slate-800 px-4 py-2 hover:bg-slate-700 disabled:opacity-50"
+              className="project-button-secondary flex items-center gap-2 px-4 py-2"
             >
               <RefreshCw
-                size={17}
+                size={15}
                 className={loading ? "animate-spin" : ""}
               />
               Atualizar
@@ -366,7 +360,7 @@ export default function ProjectRequests() {
           </div>
 
           {loading ? (
-            <p className="text-slate-400">
+            <p className="project-title text-lg font-semibold text-slate-400">
               Carregando solicitações...
             </p>
           ) : requests.length === 0 ? (
@@ -376,11 +370,11 @@ export default function ProjectRequests() {
                 className="mx-auto mb-4 text-slate-500"
               />
 
-              <h3 className="mb-2 text-lg font-semibold">
+              <h3 className="project-title mb-2 text-lg font-semibold text-slate-400">
                 Nenhuma solicitação encontrada
               </h3>
 
-              <p className="text-slate-400">
+              <p className="project-title text-sm text-slate-500">
                 Seus projetos personalizados aparecerão aqui.
               </p>
             </div>
@@ -389,15 +383,15 @@ export default function ProjectRequests() {
               {requests.map((request) => (
                 <article
                   key={request.id}
-                  className="rounded-xl border border-slate-800 bg-slate-900 p-6"
+                  className="project-request-card p-6"
                 >
                   <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h3 className="wrap-break-word text-xl font-bold">
+                      <h3 className="project-request-title wrap-break-word text-xl font-bold">
                         {request.title}
                       </h3>
 
-                      <p className="mt-1 text-sm text-slate-500">
+                      <p className="project-request-date mt-1 text-sm text-slate-500">
                         {new Date(
                           request.createdAt
                         ).toLocaleString("pt-BR")}
@@ -417,7 +411,7 @@ export default function ProjectRequests() {
 
                   {request.requirements && (
                     <div className="mb-5 rounded-lg bg-slate-950 p-4">
-                      <p className="mb-2 text-sm font-semibold text-slate-400">
+                      <p className="project-request-requirements mb-5 p-4 text-sm font-semibold text-slate-400">
                         Requisitos
                       </p>
 

@@ -19,6 +19,7 @@ import {
 } from "../../services/historyService";
 
 import Header from "../../components/layout/Header";
+import "./History.css";
 
 export default function History() {
   const navigate = useNavigate();
@@ -151,10 +152,10 @@ export default function History() {
     return (
       <article
         key={order.id}
-        className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900"
+        className="history-order-card overflow-hidden"
       >
         {/* IDENTIFICAÇÃO DO PEDIDO */}
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 p-6">
+        <div className="history-order-header flex flex-wrap items-start justify-between gap-4 p-6">
           <div className="flex min-w-0 items-start gap-4">
             <div
               className={`shrink-0 rounded-xl p-3 ${
@@ -183,7 +184,7 @@ export default function History() {
                   : "Serviços do catálogo"}
               </p>
 
-              <h3 className="wrap-break-wordword text-lg font-bold">
+              <h3 className="history-title text-lg font-semibold tracking-wider">
                 {isCustomProject
                   ? order.projectRequest?.title ||
                     "Projeto personalizado"
@@ -196,7 +197,7 @@ export default function History() {
 
               <p
                 title={order.id}
-                className="mt-1 text-xs text-slate-500"
+                className="history-title text-lg font-semibold tracking-wider"
               >
                 Pedido #{order.id.slice(0, 8)}
               </p>
@@ -210,18 +211,18 @@ export default function History() {
 
         {/* CONTEÚDO DO PEDIDO */}
         <div className="p-6">
-          <p className="mb-5 text-sm text-slate-400">
+          <p className="history-subtitle mb-5 text-3x2   tracking-wider">
             Realizado em {formatDate(order.createdAt)}
           </p>
 
           {/* PROJETO PERSONALIZADO */}
           {isCustomProject && (
             <div className="mb-6 rounded-lg border border-violet-500/20 bg-violet-500/5 p-4">
-              <p className="mb-2 text-sm font-semibold text-violet-400">
+              <p className="mb-2 history-label text-sm font-semibold text-violet-400">
                 Descrição do projeto
               </p>
 
-              <p className="whitespace-pre-wrap wrap-break-word text-sm leading-relaxed text-slate-300">
+              <p className="whitespace-pre-wrap wrap-break-word text-sm leading-relaxed text-red-400">
                 {order.projectRequest?.description ||
                   "Descrição não disponível."}
               </p>
@@ -231,7 +232,7 @@ export default function History() {
           {/* SERVIÇOS DO CATÁLOGO */}
           {!isCustomProject && (
             <div className="mb-6">
-              <h4 className="mb-3 text-sm font-semibold text-slate-400">
+              <h4 className="history-label mb-2   font-semibold text-slate-400">
                 Serviços contratados
               </h4>
 
@@ -263,7 +264,7 @@ export default function History() {
                         </div>
                       </div>
 
-                      <p className="font-semibold text-slate-200">
+                      <p className="history-price text-slate-200">
                         {formatCurrency(
                           item.quantity * item.unitPriceCents
                         )}
@@ -284,7 +285,7 @@ export default function History() {
                   : "Total do pedido"}
               </p>
 
-              <p className="text-2xl font-bold text-emerald-400">
+              <p className="text-2xl font-bold history-price">
                 {formatCurrency(order.totalCents)}
               </p>
             </div>
@@ -314,7 +315,7 @@ export default function History() {
                 onClick={() =>
                   navigate(`/payment/${order.id}`)
                 }
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400 sm:w-auto"
+                className="history-button flex w-full items-center justify-center gap-2 px-5 py-3 font-semibold sm:w-auto"
               >
                 <CreditCard size={18} />
                 Continuar pagamento
@@ -327,14 +328,14 @@ export default function History() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="history-page min-h-screen">
       <Header />
 
       <main className="px-4 py-10">
         <div className="mx-auto max-w-5xl">
           <button
             onClick={() => navigate("/catalog")}
-            className="mb-8 flex items-center gap-2 text-sm text-slate-400 transition hover:text-emerald-400"
+            className="history-link mb-8 flex items-center gap-2 text-sm"
           >
             <ArrowLeft size={18} />
             Voltar ao catálogo
@@ -342,15 +343,15 @@ export default function History() {
 
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-emerald-400">
+              <p className="history-title text-3xl   tracking-wider">
                 Minha conta
               </p>
 
-              <h1 className="text-3xl font-bold">
+              <h1 className="history-subtitle text-3xl   tracking-wider">
                 Histórico de compras
               </h1>
 
-              <p className="mt-2 text-slate-400">
+              <p className="history-description text-3xl   tracking-wider">
                 Acompanhe seus serviços, projetos e pagamentos.
               </p>
             </div>
@@ -358,7 +359,7 @@ export default function History() {
             <button
               onClick={loadHistory}
               disabled={loading}
-              className="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 transition hover:bg-slate-700 disabled:opacity-50"
+              className="history-button-secondary flex items-center gap-2 px-4 py-2"
             >
               <RefreshCw
                 size={17}
@@ -370,7 +371,7 @@ export default function History() {
           </div>
 
           {error && (
-            <div className="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-300">
+            <div className="history-error mb-6 p-4">
               {error}
             </div>
           )}
@@ -384,21 +385,21 @@ export default function History() {
               Carregando histórico...
             </div>
           ) : error && orders.length === 0 ? (
-            <p className="text-slate-400">
+            <p className="mb-6 history-title text-sm">
               Utilize o botão Atualizar para tentar novamente.
             </p>
           ) : orders.length === 0 ? (
-            <div className="rounded-xl border border-slate-800 bg-slate-900 p-10 text-center">
+            <div className="mb-6 history-title text-sm flex flex-col items-center justify-center gap-6 py-16 text-slate-400">
               <ShoppingBag
                 size={42}
-                className="mx-auto mb-4 text-slate-500"
+                className="mb-6 history-title text-sm"
               />
 
-              <h2 className="mb-2 text-xl font-semibold">
+              <h2 className="mb-6 history-title text-sm">
                 Nenhuma compra encontrada
               </h2>
 
-              <p className="mb-6 text-slate-400">
+              <p className="mb-6 history-title text-sm ">
                 Quando você realizar um pedido, ele aparecerá aqui.
               </p>
 
@@ -411,27 +412,28 @@ export default function History() {
             </div>
           ) : (
             <div className="space-y-10">
+
               {/* PEDIDOS EM ABERTO */}
               <section>
                 <div className="mb-5 flex items-center gap-3">
                   <Clock
                     className="shrink-0 text-yellow-400"
-                    size={23}
+                    size={35}
                   />
 
                   <div>
-                    <h2 className="text-xl font-bold">
+                    <h2 className="history-title text-xl font-bold">
                       Pedidos em aberto ({openOrders.length})
                     </h2>
 
-                    <p className="text-sm text-slate-400">
+                    <p className="history-subtitle text-sm">
                       Pedidos que ainda podem continuar para pagamento.
                     </p>
                   </div>
                 </div>
 
                 {openOrders.length === 0 ? (
-                  <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-400">
+                  <div className="history-empty rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-400">
                     Você não possui pedidos em aberto.
                   </div>
                 ) : (
@@ -447,23 +449,23 @@ export default function History() {
               <section>
                 <div className="mb-5 flex items-center gap-3">
                   <ShoppingBag
-                    className="shrink-0 text-emerald-400"
-                    size={23}
+                    className="shrink-0 history-icon"
+                    size={35}
                   />
 
                   <div>
-                    <h2 className="text-xl font-bold">
+                    <h2 className="history-title text-xl font-bold">
                       Histórico de pedidos ({completedOrders.length})
                     </h2>
 
-                    <p className="text-sm text-slate-400">
+                    <p className="history-subtitle text-sm">
                       Consulte seus pedidos anteriores.
                     </p>
                   </div>
                 </div>
 
                 {completedOrders.length === 0 ? (
-                  <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-400">
+                  <div className="history-empty rounded-xl border ">
                     Nenhum pedido anterior encontrado.
                   </div>
                 ) : (
