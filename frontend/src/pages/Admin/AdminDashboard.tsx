@@ -46,6 +46,7 @@ export default function AdminDashboard() {
       path: "/admin/orders",
       color: "text-blue-400 bg-blue-500/10",
       available: true,
+      
     },
     {
       title: "Gerenciamento de pagamentos",
