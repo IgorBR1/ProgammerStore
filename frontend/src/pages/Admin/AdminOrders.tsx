@@ -39,6 +39,8 @@ import type {
   HistoryPayment,
 } from "../../services/historyService";
 
+import "./AdminPage.css";
+
 type StatusFilter = "ALL" | OrderStatus;
 
 type TypeFilter =
@@ -56,12 +58,12 @@ const statusLabels: Record<OrderStatus, string> = {
 };
 
 const statusColors: Record<OrderStatus, string> = {
-  PENDING: "bg-slate-500/10 text-slate-400",
-  AWAITING_PAYMENT: "bg-yellow-500/10 text-yellow-400",
-  PAID: "bg-emerald-500/10 text-emerald-400",
-  IN_PROGRESS: "bg-blue-500/10 text-blue-400",
-  COMPLETED: "bg-emerald-500/10 text-emerald-400",
-  CANCELLED: "bg-red-500/10 text-red-400",
+  PENDING: "admin-status-neutral",
+  AWAITING_PAYMENT: "admin-status-warning",
+  PAID: "admin-status-active",
+  IN_PROGRESS: "admin-status-info",
+  COMPLETED: "admin-status-active",
+  CANCELLED: "admin-status-inactive",
 };
 
 const paymentLabels: Record<string, string> = {
@@ -310,534 +312,769 @@ export default function AdminOrders() {
   });
 
   const indicators = [
-    {
-      label: "Total de pedidos",
-      value: totalOrders,
-      color: "text-white",
-    },
-    {
-      label: "Aguardando pagamento",
-      value: pendingOrders,
-      color: "text-yellow-400",
-    },
-    {
-      label: "Pagos",
-      value: paidOrders,
-      color: "text-emerald-400",
-    },
-    {
-      label: "Em execução",
-      value: inProgressOrders,
-      color: "text-blue-400",
-    },
-    {
-      label: "Concluídos",
-      value: completedOrders,
-      color: "text-emerald-400",
-    },
-  ];
+  {
+    label: "Total de pedidos",
+    value: totalOrders,
+    color: "admin-metric-value",
+  },
+  {
+    label: "Aguardando pagamento",
+    value: pendingOrders,
+    color: "admin-metric-warning",
+  },
+  {
+    label: "Pagos",
+    value: paidOrders,
+    color: "admin-metric-value",
+  },
+  {
+    label: "Em execução",
+    value: inProgressOrders,
+    color: "admin-metric-info",
+  },
+  {
+    label: "Concluídos",
+    value: completedOrders,
+    color: "admin-metric-value",
+  },
+];
 
-  return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      <Header />
 
-      <main className="mx-auto max-w-7xl px-4 py-10">
+return (
+  <div className="admin-page min-h-screen">
 
-        {/* Voltar */}
-        <button
-          onClick={() => navigate("/admin")}
-          className="mb-8 flex items-center gap-2 text-sm text-slate-400 transition hover:text-emerald-400"
-        >
-          <ArrowLeft size={18} />
-          Voltar à administração
-        </button>
+    <Header />
 
-        {/* Cabeçalho */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+    <main className="mx-auto max-w-7xl px-4 py-10">
 
-          <div className="flex items-center gap-4">
-            <div className="rounded-xl bg-blue-500/10 p-4 text-blue-400">
-              <ShoppingBag size={30} />
-            </div>
+      {/* VOLTAR À ADMINISTRAÇÃO */}
 
-            <div>
-              <h1 className="text-3xl font-bold">
-                Gerenciamento de pedidos
-              </h1>
+      <button
+        onClick={() => navigate("/admin")}
+        className="admin-link mb-8 flex items-center gap-2 text-sm"
+      >
+        <ArrowLeft size={18} />
+        Voltar à administração
+      </button>
 
-              <p className="mt-2 text-sm text-slate-400">
-                Acompanhe os pedidos e serviços dos clientes.
-              </p>
-            </div>
+      {/* CABEÇALHO */}
+
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+
+        <div className="flex items-center gap-4">
+
+          <div className="admin-module-icon shrink-0 p-4">
+            <ShoppingBag size={30} />
           </div>
 
-          <button
-            onClick={loadOrders}
-            disabled={busy}
-            className="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-sm transition hover:bg-slate-800 disabled:opacity-50"
-          >
-            <RefreshCw
-              size={18}
-              className={loading ? "animate-spin" : ""}
-            />
-            Atualizar
-          </button>
+          <div>
+
+            <h1 className="admin-title text-2xl font-bold sm:text-3xl">
+              Gerenciamento de pedidos
+            </h1>
+
+            <p className="admin-description mt-2 text-sm">
+              Acompanhe os pedidos e serviços dos clientes.
+            </p>
+
+          </div>
+
         </div>
 
-        {/* Mensagens */}
-        {success && (
+        <button
+          onClick={loadOrders}
+          disabled={busy}
+          className="admin-button-secondary flex items-center gap-2 px-4 py-3 text-sm"
+        >
+
+          <RefreshCw
+            size={18}
+            className={loading ? "animate-spin" : ""}
+          />
+
+          {loading ? "Atualizando..." : "Atualizar"}
+
+        </button>
+
+      </div>
+
+      {/* MENSAGENS DE SUCESSO */}
+
+      {success && (
+
+        <div
+          role="status"
+          className="admin-success mb-6 flex items-center gap-3 p-4"
+        >
+
+          <CheckCircle2
+            size={20}
+            className="shrink-0"
+          />
+
+          {success}
+
+        </div>
+
+      )}
+
+      {/* MENSAGENS DE ERRO */}
+
+      {error && (
+
+        <div
+          role="alert"
+          className="admin-error mb-6 flex items-center gap-3 p-4"
+        >
+
+          <AlertCircle
+            size={20}
+            className="shrink-0"
+          />
+
+          {error}
+
+        </div>
+
+      )}
+
+      {/* ERRO NA CONSULTA DOS PAGAMENTOS */}
+
+      {paymentError && (
+
+        <div
+          role="alert"
+          className="admin-warning mb-6 flex items-center gap-3 p-4 text-sm"
+        >
+
+          <AlertCircle
+            size={20}
+            className="shrink-0"
+          />
+
+          {paymentError}
+
+        </div>
+
+      )}
+
+      {/* INDICADORES */}
+
+      <section className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-5">
+
+        {indicators.map((indicator) => (
+
           <div
-            role="status"
-            className="mb-6 flex items-center gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-400"
+            key={indicator.label}
+            className="admin-card min-w-0 p-4 sm:p-5"
           >
-            <CheckCircle2 size={20} className="shrink-0" />
-            {success}
-          </div>
-        )}
 
-        {error && (
-          <div
-            role="alert"
-            className="mb-6 flex items-center gap-3 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-400"
-          >
-            <AlertCircle size={20} className="shrink-0" />
-            {error}
-          </div>
-        )}
+            <p className="admin-metric-label">
 
-        {paymentError && (
-          <div
-            role="alert"
-            className="mb-6 rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-4 text-sm text-yellow-400"
-          >
-            {paymentError}
-          </div>
-        )}
+              {indicator.label}
 
-        {/* Indicadores */}
-        <section className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-5">
-
-          {indicators.map((indicator) => (
-            <div
-              key={indicator.label}
-              className="rounded-xl border border-slate-800 bg-slate-900 p-5"
-            >
-              <p className="text-sm text-slate-400">
-                {indicator.label}
-              </p>
-
-              <p
-                className={`mt-2 text-3xl font-bold ${indicator.color}`}
-              >
-                {loading ? "—" : indicator.value}
-              </p>
-            </div>
-          ))}
-        </section>
-
-        {/* Pesquisa e filtros */}
-        <section className="mb-6 flex flex-wrap items-center gap-3">
-
-          <div className="relative min-w-0 flex-1">
-            <Search
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
-            />
-
-            <input
-              type="search"
-              aria-label="Pesquisar pedidos"
-              value={search}
-              onChange={(event) =>
-                setSearch(event.target.value)
-              }
-              placeholder="Pesquisar pedido, cliente ou serviço..."
-              className="w-full rounded-lg border border-slate-700 bg-slate-900 py-3 pl-10 pr-4 outline-none focus:border-emerald-500"
-            />
-          </div>
-
-          <select
-            aria-label="Filtrar por status"
-            value={statusFilter}
-            onChange={(event) =>
-              setStatusFilter(
-                event.target.value as StatusFilter
-              )
-            }
-            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 outline-none focus:border-emerald-500"
-          >
-            <option value="ALL">
-              Todos os status
-            </option>
-
-            {Object.entries(statusLabels).map(
-              ([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              )
-            )}
-          </select>
-
-          <select
-            aria-label="Filtrar por tipo"
-            value={typeFilter}
-            onChange={(event) =>
-              setTypeFilter(
-                event.target.value as TypeFilter
-              )
-            }
-            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 outline-none focus:border-emerald-500"
-          >
-            <option value="ALL">Todos os tipos</option>
-            <option value="CATALOG">Catálogo</option>
-            <option value="CUSTOM_PROJECT">
-              Projeto personalizado
-            </option>
-          </select>
-        </section>
-
-        {/* Listagem */}
-        {loading ? (
-          <div className="flex items-center justify-center gap-3 py-16 text-slate-400">
-            <RefreshCw
-              size={24}
-              className="animate-spin"
-            />
-            Carregando pedidos...
-          </div>
-        ) : filteredOrders.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-700 py-16 text-center">
-
-            <ShoppingBag
-              size={40}
-              className="mx-auto mb-4 text-slate-600"
-            />
-
-            <h3 className="font-semibold">
-              Nenhum pedido encontrado
-            </h3>
-
-            <p className="mt-2 text-sm text-slate-400">
-              Verifique os filtros selecionados.
             </p>
+
+            <p
+              className={`mt-2 text-3xl font-bold ${indicator.color}`}
+            >
+
+              {loading ? "—" : indicator.value}
+
+            </p>
+
           </div>
-        ) : (
-          <section className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
 
-            {filteredOrders.map((order) => {
-              const payment = getLatestPayment(order.id);
+        ))}
 
-              const expanded =
-                expandedOrders.includes(order.id);
+      </section>
 
-              return (
-                <article
-                  key={order.id}
-                  className="rounded-xl border border-slate-800 bg-slate-900 p-6"
-                >
+      {/* PESQUISA E FILTROS */}
 
-                  {/* Identificação */}
-                  <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <section className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-center">
 
-                    <span
-                      title={order.id}
-                      className="text-xs text-slate-500"
-                    >
-                      Pedido #{order.id.slice(0, 8)}
-                    </span>
+        <div className="relative min-w-0 flex-1">
 
-                    <span
-                      className={`rounded-full px-3 py-1 text-xs font-semibold ${statusColors[order.status]}`}
-                    >
-                      {statusLabels[order.status]}
-                    </span>
-                  </div>
+          <Search
+            size={18}
+            className="admin-icon absolute left-3 top-1/2 -translate-y-1/2"
+          />
 
-                  <h2 className="mb-2 wrap-break-word text-xl font-bold">
-                    {getOrderTitle(order)}
-                  </h2>
+          <input
+            type="search"
+            aria-label="Pesquisar pedidos"
+            value={search}
+            onChange={(event) =>
+              setSearch(event.target.value)
+            }
+            placeholder="Pesquisar pedido, cliente ou serviço..."
+            className="admin-input w-full py-3 pl-10 pr-4"
+          />
+
+        </div>
+
+        <select
+          aria-label="Filtrar por status"
+          value={statusFilter}
+          onChange={(event) =>
+            setStatusFilter(
+              event.target.value as StatusFilter
+            )
+          }
+          className="admin-select px-4 py-3"
+        >
+
+          <option value="ALL">
+            Todos os status
+          </option>
+
+          {Object.entries(statusLabels).map(
+            ([value, label]) => (
+
+              <option key={value} value={value}>
+                {label}
+              </option>
+
+            )
+          )}
+
+        </select>
+
+        <select
+          aria-label="Filtrar por tipo"
+          value={typeFilter}
+          onChange={(event) =>
+            setTypeFilter(
+              event.target.value as TypeFilter
+            )
+          }
+          className="admin-select px-4 py-3"
+        >
+
+          <option value="ALL">
+            Todos os tipos
+          </option>
+
+          <option value="CATALOG">
+            Catálogo
+          </option>
+
+          <option value="CUSTOM_PROJECT">
+            Projeto personalizado
+          </option>
+
+        </select>
+
+      </section>
+
+      {/* LISTAGEM DE PEDIDOS */}
+
+      {loading ? (
+
+        <div className="admin-loading flex items-center justify-center gap-3 py-16">
+
+          <RefreshCw
+            size={24}
+            className="animate-spin"
+          />
+
+          Carregando pedidos...
+
+        </div>
+
+      ) : filteredOrders.length === 0 ? (
+
+        <div className="admin-empty px-4 py-16 text-center">
+
+          <ShoppingBag
+            size={40}
+            className="admin-icon mx-auto mb-4"
+          />
+
+          <h3 className="admin-title font-semibold">
+            Nenhum pedido encontrado
+          </h3>
+
+          <p className="admin-text mt-2 text-sm">
+            Verifique os filtros selecionados.
+          </p>
+
+        </div>
+
+      ) : (
+
+        <section className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
+
+          {filteredOrders.map((order) => {
+
+            const payment = getLatestPayment(order.id);
+
+            const expanded =
+              expandedOrders.includes(order.id);
+
+            return (
+
+              <article
+                key={order.id}
+                className="admin-card min-w-0 p-5 sm:p-6"
+              >
+
+                {/* IDENTIFICAÇÃO DO PEDIDO */}
+
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
 
                   <span
-                    className={`text-xs font-medium ${
-                      order.type === "CATALOG"
-                        ? "text-emerald-400"
-                        : "text-violet-400"
-                    }`}
+                    title={order.id}
+                    className="admin-id text-xs"
                   >
-                    {order.type === "CATALOG"
-                      ? "Catálogo"
-                      : "Projeto personalizado"}
+
+                    Pedido #{order.id.slice(0, 8)}
+
                   </span>
 
-                  <p className="mt-3 text-xs text-slate-500">
-                    Criado em {formatDate(order.createdAt)}
-                  </p>
-
-                  {/* Cliente */}
-                  <div className="my-5 flex items-center gap-3 border-y border-slate-800 py-4">
-
-                    <div className="rounded-lg bg-slate-800 p-3 text-slate-400">
-                      <User size={20} />
-                    </div>
-
-                    <div className="min-w-0">
-                      <p className="text-xs text-slate-500">
-                        Cliente
-                      </p>
-
-                      <p className="wrap-break-word font-medium">
-                        {order.customer?.name ||
-                          `Cliente #${order.customerId.slice(0, 8)}`}
-                      </p>
-
-                      {order.customer?.email && (
-                        <p className="break-all text-sm text-slate-400">
-                          {order.customer.email}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Valores e pagamento */}
-                  <div className="mb-5 grid grid-cols-2 gap-4">
-
-                    <div>
-                      <p className="text-xs text-slate-400">
-                        Valor total
-                      </p>
-
-                      <p className="mt-1 text-2xl font-bold text-emerald-400">
-                        {formatCurrency(order.totalCents)}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="text-xs text-slate-400">
-                        Último pagamento
-                      </p>
-
-                      <p
-                        className={`mt-2 text-sm font-medium ${
-                          payment?.status === "APPROVED"
-                            ? "text-emerald-400"
-                            : payment?.status === "PENDING"
-                              ? "text-yellow-400"
-                              : "text-slate-400"
-                        }`}
-                      >
-                        {paymentError
-                          ? "Consulta indisponível"
-                          : payment
-                            ? paymentLabels[payment.status] ||
-                              payment.status
-                            : "Não registrado"}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Detalhes */}
-                  <button
-                    onClick={() => toggleDetails(order.id)}
-                    aria-expanded={expanded}
-                    className="mb-4 flex w-full items-center justify-between rounded-lg bg-slate-800 px-4 py-3 text-sm font-medium transition hover:bg-slate-700"
+                  <span
+                    className={`admin-status px-3 py-1 font-semibold ${
+                      statusColors[order.status]
+                    }`}
                   >
-                    {expanded
-                      ? "Ocultar detalhes"
-                      : "Ver detalhes"}
 
-                    {expanded
-                      ? <ChevronUp size={18} />
-                      : <ChevronDown size={18} />}
-                  </button>
+                    {statusLabels[order.status]}
 
-                  {expanded && (
-                    <div className="mb-5 space-y-4 rounded-lg border border-slate-800 bg-slate-950 p-4">
+                  </span>
 
-                      <div>
-                        <p className="text-xs text-slate-500">
-                          ID completo do pedido
-                        </p>
+                </div>
 
-                        <p className="mt-1 break-all font-mono text-xs">
-                          {order.id}
-                        </p>
-                      </div>
+                <h2 className="admin-title mb-2 wrap-break-word text-xl font-bold">
 
-                      <div>
-                        <p className="text-xs text-slate-500">
-                          ID do cliente
-                        </p>
+                  {getOrderTitle(order)}
 
-                        <p className="mt-1 break-all font-mono text-xs">
-                          {order.customerId}
-                        </p>
-                      </div>
+                </h2>
 
-                      {order.projectRequest && (
-                        <div>
-                          <h3 className="mb-2 text-sm font-semibold">
-                            Descrição do projeto
-                          </h3>
+                {/* TIPO DO PEDIDO */}
 
-                          <p className="whitespace-pre-wrap wrap-break-word text-sm text-slate-400">
-                            {order.projectRequest.description}
-                          </p>
-                        </div>
-                      )}
+                <span
+                  className={`text-xs font-medium ${
+                    order.type === "CATALOG"
+                      ? "admin-order-catalog"
+                      : "admin-order-custom"
+                  }`}
+                >
 
-                      {order.items.length > 0 && (
-                        <div>
-                          <h3 className="mb-3 text-sm font-semibold">
-                            Serviços do pedido
-                          </h3>
+                  {order.type === "CATALOG"
+                    ? "Catálogo"
+                    : "Projeto personalizado"}
 
-                          <div className="space-y-3">
+                </span>
 
-                            {order.items.map((item) => (
-                              <div
-                                key={item.id}
-                                className="rounded-lg bg-slate-900 p-3"
-                              >
-                                <p className="text-sm font-medium">
-                                  {item.serviceName}
-                                </p>
+                <p className="admin-text mt-3 text-xs">
 
-                                <p className="mt-1 text-xs text-slate-400">
-                                  Quantidade: {item.quantity}
-                                </p>
+                  Criado em {formatDate(order.createdAt)}
 
-                                <p className="mt-1 text-xs text-slate-400">
-                                  Valor unitário:{" "}
-                                  {formatCurrency(
-                                    item.unitPriceCents
-                                  )}
-                                </p>
+                </p>
 
-                                <p className="mt-2 text-sm font-semibold text-emerald-400">
-                                  Subtotal:{" "}
-                                  {formatCurrency(
-                                    item.quantity *
-                                    item.unitPriceCents
-                                  )}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
+                {/* CLIENTE */}
 
-                      {payment && (
-                        <div className="border-t border-slate-800 pt-4">
+                <div className="admin-divider my-5 flex items-center gap-3 pt-4">
 
-                          <h3 className="mb-3 text-sm font-semibold">
-                            Informações do pagamento
-                          </h3>
+                  <div className="admin-module-icon shrink-0 p-3">
 
-                          <p className="text-xs text-slate-500">
-                            ID do pagamento
-                          </p>
+                    <User size={20} />
 
-                          <p className="mb-3 mt-1 break-all font-mono text-xs">
-                            {payment.id}
-                          </p>
+                  </div>
 
-                          <p className="text-sm text-slate-400">
-                            Método: {payment.paymentMethod}
-                          </p>
+                  <div className="min-w-0">
 
-                          <p className="mt-1 text-sm text-slate-400">
-                            Valor:{" "}
-                            {formatCurrency(
-                              payment.amountCents
-                            )}
-                          </p>
+                    <p className="admin-metric-label">
+                      Cliente
+                    </p>
 
-                          <p className="mt-1 text-sm text-slate-400">
-                            Data:{" "}
-                            {formatDate(payment.createdAt)}
-                          </p>
-                        </div>
-                      )}
+                    <p className="wrap-break-word font-medium">
+
+                      {order.customer?.name ||
+                        `Cliente #${order.customerId.slice(0, 8)}`}
+
+                    </p>
+
+                    {order.customer?.email && (
+
+                      <p className="admin-text break-all text-sm">
+
+                        {order.customer.email}
+
+                      </p>
+
+                    )}
+
+                  </div>
+
+                </div>
+
+                {/* VALORES E PAGAMENTO */}
+
+                <div className="admin-divider mb-5 grid grid-cols-2 gap-4 pt-4">
+
+                  <div className="min-w-0">
+
+                    <p className="admin-metric-label">
+                      Valor total
+                    </p>
+
+                    <p className="admin-price mt-1 wrap-break-word text-xl font-bold sm:text-2xl">
+
+                      {formatCurrency(order.totalCents)}
+
+                    </p>
+
+                  </div>
+
+                  <div className="min-w-0">
+
+                    <p className="admin-metric-label">
+                      Último pagamento
+                    </p>
+
+                    <p
+                      className={`mt-2 text-sm font-medium ${
+                        payment?.status === "APPROVED"
+                          ? "admin-metric-value"
+                          : payment?.status === "PENDING"
+                            ? "admin-metric-warning"
+                            : "admin-text"
+                      }`}
+                    >
+
+                      {paymentError
+                        ? "Consulta indisponível"
+                        : payment
+                          ? paymentLabels[payment.status] ||
+                            payment.status
+                          : "Não registrado"}
+
+                    </p>
+
+                  </div>
+
+                </div>
+
+                {/* EXPANDIR DETALHES */}
+
+                <button
+                  onClick={() => toggleDetails(order.id)}
+                  aria-expanded={expanded}
+                  className="admin-button-secondary mb-4 flex w-full items-center justify-between px-4 py-3 text-sm font-medium"
+                >
+
+                  {expanded
+                    ? "Ocultar detalhes"
+                    : "Ver detalhes"}
+
+                  {expanded
+                    ? <ChevronUp size={18} />
+                    : <ChevronDown size={18} />}
+
+                </button>
+
+                {/* DETALHES DO PEDIDO */}
+
+                {expanded && (
+
+                  <div className="admin-inner-card mb-5 space-y-4 p-4">
+
+                    <div>
+
+                      <p className="admin-metric-label">
+                        ID completo do pedido
+                      </p>
+
+                      <p className="admin-id mt-1 break-all text-xs">
+
+                        {order.id}
+
+                      </p>
+
                     </div>
+
+                    <div>
+
+                      <p className="admin-metric-label">
+                        ID do cliente
+                      </p>
+
+                      <p className="admin-id mt-1 break-all text-xs">
+
+                        {order.customerId}
+
+                      </p>
+
+                    </div>
+
+                    {/* PROJETO PERSONALIZADO */}
+
+                    {order.projectRequest && (
+
+                      <div>
+
+                        <h3 className="admin-title mb-2 text-sm font-semibold">
+                          Descrição do projeto
+                        </h3>
+
+                        <p className="admin-text whitespace-pre-wrap wrap-break-word text-sm">
+
+                          {order.projectRequest.description}
+
+                        </p>
+
+                      </div>
+
+                    )}
+
+                    {/* SERVIÇOS DO PEDIDO */}
+
+                    {order.items.length > 0 && (
+
+                      <div>
+
+                        <h3 className="admin-title mb-3 text-sm font-semibold">
+                          Serviços do pedido
+                        </h3>
+
+                        <div className="space-y-3">
+
+                          {order.items.map((item) => (
+
+                            <div
+                              key={item.id}
+                              className="admin-card p-3"
+                            >
+
+                              <p className="wrap-break-word text-sm font-medium">
+
+                                {item.serviceName}
+
+                              </p>
+
+                              <p className="admin-text mt-1 text-xs">
+
+                                Quantidade: {item.quantity}
+
+                              </p>
+
+                              <p className="admin-text mt-1 text-xs">
+
+                                Valor unitário:{" "}
+
+                                {formatCurrency(
+                                  item.unitPriceCents
+                                )}
+
+                              </p>
+
+                              <p className="admin-price mt-2 text-sm font-semibold">
+
+                                Subtotal:{" "}
+
+                                {formatCurrency(
+                                  item.quantity *
+                                  item.unitPriceCents
+                                )}
+
+                              </p>
+
+                            </div>
+
+                          ))}
+
+                        </div>
+
+                      </div>
+
+                    )}
+
+                    {/* INFORMAÇÕES DO PAGAMENTO */}
+
+                    {payment && (
+
+                      <div className="admin-divider pt-4">
+
+                        <h3 className="admin-title mb-3 text-sm font-semibold">
+                          Informações do pagamento
+                        </h3>
+
+                        <p className="admin-metric-label">
+                          ID do pagamento
+                        </p>
+
+                        <p className="admin-id mb-3 mt-1 break-all text-xs">
+
+                          {payment.id}
+
+                        </p>
+
+                        <p className="admin-text text-sm">
+
+                          Método: {payment.paymentMethod}
+
+                        </p>
+
+                        <p className="admin-text mt-1 text-sm">
+
+                          Valor:{" "}
+
+                          {formatCurrency(
+                            payment.amountCents
+                          )}
+
+                        </p>
+
+                        <p className="admin-text mt-1 text-sm">
+
+                          Data:{" "}
+
+                          {formatDate(payment.createdAt)}
+
+                        </p>
+
+                      </div>
+
+                    )}
+
+                  </div>
+
+                )}
+
+                {/* AÇÕES ADMINISTRATIVAS */}
+
+                <div className="admin-divider pt-4">
+
+                  {/* AGUARDANDO PAGAMENTO */}
+
+                  {(order.status === "PENDING" ||
+                    order.status === "AWAITING_PAYMENT") && (
+
+                    <div className="admin-warning flex items-center gap-2 p-3 text-sm">
+
+                      <Clock
+                        size={18}
+                        className="shrink-0"
+                      />
+
+                      Aguardando confirmação do pagamento.
+
+                    </div>
+
                   )}
 
-                  {/* Ações administrativas */}
-                  <div className="border-t border-slate-800 pt-4">
+                  {/* INICIAR EXECUÇÃO */}
 
-                    {order.status === "PENDING" ||
-                    order.status === "AWAITING_PAYMENT" ? (
-                      <div className="flex items-center gap-2 rounded-lg bg-yellow-500/10 p-3 text-sm text-yellow-400">
-                        <Clock size={18} className="shrink-0" />
-                        Aguardando confirmação do pagamento.
-                      </div>
-                    ) : null}
+                  {order.status === "PAID" && (
 
-                    {order.status === "PAID" && (
-                      <button
-                        onClick={() =>
-                          handleChangeStatus(
-                            order,
-                            "IN_PROGRESS"
-                          )
-                        }
-                        disabled={busy}
-                        className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-400 disabled:opacity-50"
-                      >
-                        <Play size={18} />
+                    <button
+                      onClick={() =>
+                        handleChangeStatus(
+                          order,
+                          "IN_PROGRESS"
+                        )
+                      }
+                      disabled={busy}
+                      className="admin-button-info flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-semibold"
+                    >
 
-                        {processingId === order.id
-                          ? "Processando..."
-                          : "Iniciar execução"}
-                      </button>
-                    )}
+                      <Play size={18} />
 
-                    {order.status === "IN_PROGRESS" && (
-                      <button
-                        onClick={() =>
-                          handleChangeStatus(
-                            order,
-                            "COMPLETED"
-                          )
-                        }
-                        disabled={busy}
-                        className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
-                      >
-                        <CheckCircle2 size={18} />
+                      {processingId === order.id
+                        ? "Processando..."
+                        : "Iniciar execução"}
 
-                        {processingId === order.id
-                          ? "Processando..."
-                          : "Concluir serviço"}
-                      </button>
-                    )}
+                    </button>
 
-                    {order.status === "COMPLETED" && (
-                      <div className="flex items-center gap-2 rounded-lg bg-emerald-500/10 p-3 text-sm text-emerald-400">
-                        <CheckCircle2 size={18} />
-                        Serviço concluído.
-                      </div>
-                    )}
+                  )}
 
-                    {order.status === "CANCELLED" && (
-                      <div className="flex items-center gap-2 rounded-lg bg-red-500/10 p-3 text-sm text-red-400">
-                        <AlertCircle size={18} />
-                        Pedido cancelado.
-                      </div>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </section>
-        )}
+                  {/* CONCLUIR SERVIÇO */}
 
-        {!loading && (
-          <p className="mt-6 text-sm text-slate-500">
-            Exibindo {filteredOrders.length} de{" "}
-            {totalOrders} pedidos.
-          </p>
-        )}
-      </main>
-    </div>
-  );
+                  {order.status === "IN_PROGRESS" && (
+
+                    <button
+                      onClick={() =>
+                        handleChangeStatus(
+                          order,
+                          "COMPLETED"
+                        )
+                      }
+                      disabled={busy}
+                      className="admin-button flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-semibold"
+                    >
+
+                      <CheckCircle2 size={18} />
+
+                      {processingId === order.id
+                        ? "Processando..."
+                        : "Concluir serviço"}
+
+                    </button>
+
+                  )}
+
+                  {/* SERVIÇO CONCLUÍDO */}
+
+                  {order.status === "COMPLETED" && (
+
+                    <div className="admin-success flex items-center gap-2 p-3 text-sm">
+
+                      <CheckCircle2
+                        size={18}
+                        className="shrink-0"
+                      />
+
+                      Serviço concluído.
+
+                    </div>
+
+                  )}
+
+                  {/* PEDIDO CANCELADO */}
+
+                  {order.status === "CANCELLED" && (
+
+                    <div className="admin-error flex items-center gap-2 p-3 text-sm">
+
+                      <AlertCircle
+                        size={18}
+                        className="shrink-0"
+                      />
+
+                      Pedido cancelado.
+
+                    </div>
+
+                  )}
+
+                </div>
+
+              </article>
+
+            );
+
+          })}
+
+        </section>
+
+      )}
+
+      {/* CONTADOR DE RESULTADOS */}
+
+      {!loading && (
+
+        <p className="admin-text mt-6 text-sm">
+
+          Exibindo {filteredOrders.length} de{" "}
+          {totalOrders} pedidos.
+
+        </p>
+
+      )}
+
+    </main>
+
+  </div>
+);
 }

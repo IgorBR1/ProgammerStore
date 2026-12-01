@@ -7,6 +7,8 @@ import {
   registerCustomer,
 } from "../../services/customerService";
 
+import "./Register.css";
+
 export default function Register() {
   const navigate = useNavigate();
 
@@ -58,128 +60,201 @@ export default function Register() {
     }
   }
 
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-2xl">
+ return (
+  <main className="register-page flex min-h-screen items-center justify-center px-4 py-10">
 
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-500 text-slate-950">
-            <Code2 size={30} />
-          </div>
+    <div className="register-card w-full max-w-lg p-8">
 
-          <h1 className="text-3xl font-bold text-white">
-            ProgammerStore
-          </h1>
+      {/* CABEÇALHO */}
 
-          <p className="mt-2 text-sm text-slate-400">
-            Crie sua conta para começar
-          </p>
+      <div className="mb-8 text-center">
+
+        <div className="register-icon mx-auto mb-4 flex h-14 w-14 items-center justify-center">
+          <Code2 size={30} />
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-300">
-              Nome completo
-            </label>
+        <h1 className="register-title text-3xl font-bold">
+          ProgammerStore
+        </h1>
 
-            <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950 px-3">
-              <User size={18} className="text-slate-500" />
-
-              <input
-                type="text"
-                required
-                minLength={2}
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                placeholder="Seu nome"
-                className="w-full bg-transparent px-3 py-3 text-white outline-none placeholder:text-slate-600"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-300">
-              E-mail
-            </label>
-
-            <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950 px-3">
-              <Mail size={18} className="text-slate-500" />
-
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="seu@email.com"
-                className="w-full bg-transparent px-3 py-3 text-white outline-none placeholder:text-slate-600"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-300">
-              Senha
-            </label>
-
-            <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950 px-3">
-              <Lock size={18} className="text-slate-500" />
-
-              <input
-                type="password"
-                required
-                minLength={8}
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                placeholder="Mínimo de 8 caracteres"
-                className="w-full bg-transparent px-3 py-3 text-white outline-none placeholder:text-slate-600"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-300">
-              Confirmar senha
-            </label>
-
-            <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950 px-3">
-              <Lock size={18} className="text-slate-500" />
-
-              <input
-                type="password"
-                required
-                value={confirmPassword}
-                onChange={(event) => setConfirmPassword(event.target.value)}
-                placeholder="Digite a senha novamente"
-                className="w-full bg-transparent px-3 py-3 text-white outline-none placeholder:text-slate-600"
-              />
-            </div>
-          </div>
-
-          {error && (
-            <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
-              {error}
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-lg bg-emerald-500 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {loading ? "Cadastrando..." : "Criar conta"}
-          </button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-slate-400">
-          Já possui uma conta?{" "}
-          <Link
-            to="/login"
-            className="font-medium text-emerald-400 hover:text-emerald-300"
-          >
-            Entrar
-          </Link>
+        <p className="register-description mt-2 text-sm">
+          Crie sua conta para começar
         </p>
+
       </div>
-    </main>
-  );
+
+      {/* FORMULÁRIO */}
+
+      <form onSubmit={handleSubmit} className="space-y-5">
+
+        {/* NOME */}
+
+        <div>
+          <label
+            htmlFor="register-name"
+            className="register-label"
+          >
+            Nome completo
+          </label>
+
+          <div className="register-input-container px-3">
+
+            <User
+              size={18}
+              className="register-input-icon"
+            />
+
+            <input
+              id="register-name"
+              type="text"
+              autoComplete="name"
+              required
+              minLength={2}
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="Seu nome"
+              className="register-input px-3 py-3"
+            />
+
+          </div>
+        </div>
+
+        {/* E-MAIL */}
+
+        <div>
+          <label
+            htmlFor="register-email"
+            className="register-label"
+          >
+            E-mail
+          </label>
+
+          <div className="register-input-container px-3">
+
+            <Mail
+              size={18}
+              className="register-input-icon"
+            />
+
+            <input
+              id="register-email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="seu@email.com"
+              className="register-input px-3 py-3"
+            />
+
+          </div>
+        </div>
+
+        {/* SENHA */}
+
+        <div>
+          <label
+            htmlFor="register-password"
+            className="register-label"
+          >
+            Senha
+          </label>
+
+          <div className="register-input-container px-3">
+
+            <Lock
+              size={18}
+              className="register-input-icon"
+            />
+
+            <input
+              id="register-password"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={8}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Mínimo de 8 caracteres"
+              className="register-input px-3 py-3"
+            />
+
+          </div>
+        </div>
+
+        {/* CONFIRMAÇÃO DE SENHA */}
+
+        <div>
+          <label
+            htmlFor="register-confirm-password"
+            className="register-label"
+          >
+            Confirmar senha
+          </label>
+
+          <div className="register-input-container px-3">
+
+            <Lock
+              size={18}
+              className="register-input-icon"
+            />
+
+            <input
+              id="register-confirm-password"
+              type="password"
+              autoComplete="new-password"
+              required
+              value={confirmPassword}
+              onChange={(event) =>
+                setConfirmPassword(event.target.value)
+              }
+              placeholder="Digite a senha novamente"
+              className="register-input px-3 py-3"
+            />
+
+          </div>
+        </div>
+
+        {/* MENSAGEM DE ERRO */}
+
+        {error && (
+          <div
+            role="alert"
+            className="register-error p-3 text-sm"
+          >
+            {error}
+          </div>
+        )}
+
+        {/* BOTÃO DE CADASTRO */}
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="register-button w-full py-3 font-semibold"
+        >
+          {loading ? "Cadastrando..." : "Criar conta"}
+        </button>
+
+      </form>
+
+      {/* REDIRECIONAMENTO PARA LOGIN */}
+
+      <p className="register-text mt-6 text-center text-sm">
+
+        Já possui uma conta?{" "}
+
+        <Link
+          to="/login"
+          className="register-link font-medium"
+        >
+          Entrar
+        </Link>
+
+      </p>
+
+    </div>
+
+  </main>
+);
 }

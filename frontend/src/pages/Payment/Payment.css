@@ -1,0 +1,169 @@
+.payment-page {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.payment-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.payment-title {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.payment-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.payment-description {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.payment-text {
+    color: var(--text-secondary);
+}
+
+.payment-icon {
+    color: var(--primary);
+}
+
+.payment-link {
+    color: var(--text-secondary);
+    transition: color 0.2s;
+}
+
+.payment-link:hover {
+    color: var(--primary-hover);
+}
+
+.payment-loading {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+/* Informações do pedido */
+
+.payment-id {
+    color: var(--text);
+    font-family: var(--font-mono);
+    overflow-wrap: anywhere;
+}
+
+.payment-price {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.payment-divider {
+    border-top: 1px solid var(--border);
+}
+
+.payment-divider-bottom {
+    border-bottom: 1px solid var(--border);
+}
+
+/* Código PIX */
+
+.payment-code {
+    background-color: var(--background);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    overflow-wrap: anywhere;
+}
+
+/* Botões */
+
+.payment-button {
+    background-color: var(--primary);
+    color: var(--text);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.payment-button:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    color: var(--background);
+}
+
+.payment-button-secondary {
+    background-color: transparent;
+    color: var(--primary-hover);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.payment-button-secondary:hover:not(:disabled) {
+    background-color: var(--primary);
+    color: var(--text);
+}
+
+.payment-button:disabled,
+.payment-button-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mensagens de feedback */
+
+.payment-error {
+    color: var(--error);
+    border: 1px solid var(--error);
+    border-radius: var(--radius);
+    background-color: color-mix(
+        in srgb, var(--error) 8%, transparent
+    );
+}
+
+.payment-warning {
+    color: #eab308;
+    border: 1px solid #75611b;
+    border-radius: var(--radius);
+    background-color: rgba(234, 179, 8, 0.06);
+}
+
+.payment-success {
+    color: var(--primary-hover);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    background-color: color-mix(
+        in srgb, var(--primary) 8%, transparent
+    );
+}
+
+/* Status do pagamento */
+
+.payment-status {
+    font-family: var(--font-mono);
+}
+
+.payment-status-pending {
+    color: #eab308;
+}
+
+.payment-status-approved {
+    color: var(--primary-hover);
+}
+
+.payment-status-declined,
+.payment-status-failed {
+    color: var(--error);
+}
+
+.payment-status-cancelled,
+.payment-status-expired,
+.payment-status-refunded {
+    color: var(--text-secondary);
+}

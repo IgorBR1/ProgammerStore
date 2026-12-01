@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { Copy, RefreshCw, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { Copy, RefreshCw, ArrowLeft, CheckCircle2,Clock, TriangleAlert } from "lucide-react";
 
 import {
   createPayment,
@@ -14,6 +14,8 @@ import {
   getOrderById,
   type Order,
 } from "../../services/orderService";
+import "./Payment.css";
+
 
 export default function Payment() {
   const location = useLocation();
@@ -167,183 +169,289 @@ export default function Payment() {
   const canRetry =
     payment && retryableStatuses.includes(payment.status);
 
-  if (loading) {
-    return (
-      <main className="min-h-screen flex items-center justify-center bg-slate-950 text-white">
-        Carregando pedido e pagamento...
-      </main>
-    );
-  }
-
+ if (loading) {
   return (
-    <main className="min-h-screen bg-slate-950 px-4 py-10 text-white">
-      <div className="mx-auto max-w-xl">
+    <main className="payment-page flex min-h-screen items-center justify-center px-4">
 
-        <button
-          onClick={() => navigate("/history")}
-          className="mb-8 flex items-center gap-2 text-sm text-slate-400 transition hover:text-emerald-400"
-        >
-          <ArrowLeft size={18} />
-          Voltar ao histórico
-        </button>
+      <div className="payment-loading flex items-center gap-3">
+        <RefreshCw
+          size={22}
+          className="animate-spin"
+        />
 
-        <h1 className="mb-2 text-3xl font-bold">
-          Pagamento PIX
-        </h1>
-
-        <p className="mb-8 text-slate-400">
-          Consulte ou continue o pagamento do seu pedido.
-        </p>
-
-        {error && (
-          <div className="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-300">
-            {error}
-          </div>
-        )}
-
-        {order && (
-          <section className="mb-5 rounded-xl border border-slate-800 bg-slate-900 p-5">
-            <p className="mb-1 text-sm text-slate-400">
-              Número do pedido
-            </p>
-
-            <p className="break-all font-semibold">
-              #{order.id}
-            </p>
-
-            <div className="mt-4 flex justify-between border-t border-slate-800 pt-4">
-              <span className="text-slate-400">Total do pedido</span>
-
-              <strong className="text-xl text-emerald-400">
-                {formatCurrency(order.totalCents)}
-              </strong>
-            </div>
-          </section>
-        )}
-
-
-
-        {payment && (
-          <section className="rounded-xl border border-slate-800 bg-slate-900 p-6">
-            <p className="mb-1 text-sm text-slate-400">
-              Status do pagamento
-            </p>
-
-            <p className="mb-6 text-lg font-semibold">
-              {statusLabels[payment.status] || payment.status}
-            </p>
-
-         
-<div className="mb-5 border-b border-slate-800 pb-4">
-  <p className="mb-1 text-sm text-slate-400">
-    Identificador do pagamento
-  </p>
-
-  <p className="break-all text-sm font-semibold">
-    {payment.id}
-  </p>
-</div>
-
-{payment.status === "PENDING" && (
-  <>
-    {payment.simulated && (
-      <div className="mb-5 rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-4 text-sm text-yellow-300">
-        Este pagamento foi gerado em ambiente de simulação.
-        O código PIX não é válido para pagamento real.
+        Carregando pedido e pagamento...
       </div>
-    )}
 
-    <div className="mb-5">
-      <p className="mb-2 font-semibold">
-        {payment.simulated
-          ? "Código PIX simulado"
-          : "Código PIX"}
-      </p>
-
-      
-
-      {payment.pixCode ? (
-        <>
-          <div className="break-all rounded-lg bg-slate-800 p-4 text-sm text-slate-300">
-            {payment.pixCode}
-          </div>
-
-          <button
-            onClick={handleCopyPix}
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 py-3 font-semibold transition hover:bg-emerald-500"
-          >
-            <Copy size={18} />
-            Copiar código PIX
-          </button>
-        </>
-      ) : (
-        <p className="text-sm text-yellow-400">
-          O gateway ainda não disponibilizou o código PIX.
-        </p>
-      )}
-    </div>
-
-    <button
-      onClick={handleSync}
-      disabled={syncing}
-      className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 py-3 font-semibold transition hover:bg-blue-500 disabled:opacity-50"
-    >
-      <RefreshCw
-        size={18}
-        className={syncing ? "animate-spin" : ""}
-      />
-
-      {syncing ? "Atualizando..." : "Consultar pagamento"}
-    </button>
-  </>
-)}
-
-
-
-
-
-
-            {payment.status === "APPROVED" && (
-              <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
-                <CheckCircle2
-                  size={36}
-                  className="mx-auto mb-3 text-emerald-400"
-                />
-
-                <p className="font-semibold text-emerald-400">
-                  Pagamento confirmado com sucesso!
-                </p>
-              </div>
-            )}
-
-            {canRetry && (
-              <div className="mt-5">
-                <p className="mb-4 text-sm text-slate-400">
-                  Este pagamento não foi concluído. Você pode tentar gerar
-                  uma nova tentativa.
-                </p>
-
-                <button
-                  onClick={handleRetryPayment}
-                  disabled={retrying}
-                  className="w-full rounded-lg bg-emerald-500 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
-                >
-                  {retrying ? "Gerando pagamento..." : "Tentar novamente"}
-                </button>
-              </div>
-            )}
-          </section>
-        )}
-
-        {!payment && error && (
-          <button
-            onClick={() => navigate("/history")}
-            className="mt-4 rounded-lg bg-slate-800 px-5 py-3 transition hover:bg-slate-700"
-          >
-            Voltar ao histórico
-          </button>
-        )}
-      </div>
     </main>
   );
+}
+
+  return (
+  <main className="payment-page min-h-screen px-4 py-10">
+
+    <div className="mx-auto max-w-xl">
+
+      {/* NAVEGAÇÃO */}
+
+      <button
+        onClick={() => navigate("/history")}
+        className="payment-link mb-8 flex items-center gap-2 text-sm"
+      >
+        <ArrowLeft size={18} />
+        Voltar ao histórico
+      </button>
+
+      {/* CABEÇALHO */}
+
+      <p className="payment-title mb-2 text-sm font-semibold uppercase tracking-wider">
+        Finalização da compra
+      </p>
+
+      <h1 className="mb-2 text-3xl font-bold">
+        Pagamento PIX
+      </h1>
+
+      <p className="payment-description mb-8">
+        Consulte ou continue o pagamento do seu pedido.
+      </p>
+
+      {/* MENSAGEM DE ERRO */}
+
+      {error && (
+        <div
+          role="alert"
+          className="payment-error mb-6 p-4"
+        >
+          {error}
+        </div>
+      )}
+
+      {/* INFORMAÇÕES DO PEDIDO */}
+
+      {order && (
+        <section className="payment-card mb-5 p-5">
+
+          <p className="payment-label">
+            Número do pedido
+          </p>
+
+          <p className="payment-id text-sm font-semibold">
+            #{order.id}
+          </p>
+
+          <div className="payment-divider mt-4 flex flex-wrap items-center justify-between gap-3 pt-4">
+
+            <span className="payment-text">
+              Total do pedido
+            </span>
+
+            <strong className="payment-price text-2xl">
+              {formatCurrency(order.totalCents)}
+            </strong>
+
+          </div>
+
+        </section>
+      )}
+
+      {/* INFORMAÇÕES DO PAGAMENTO */}
+
+      {payment && (
+        <section className="payment-card p-6">
+
+          <p className="payment-label">
+            Status do pagamento
+          </p>
+
+          <div
+            className={`payment-status payment-status-${payment.status.toLowerCase()} mb-6 flex items-center gap-2 text-lg font-semibold`}
+          >
+
+            {payment.status === "PENDING" && (
+              <Clock size={20} />
+            )}
+
+            {payment.status === "APPROVED" && (
+              <CheckCircle2 size={20} />
+            )}
+
+            {statusLabels[payment.status] || payment.status}
+
+          </div>
+
+          {/* IDENTIFICADOR */}
+
+          <div className="payment-divider-bottom mb-5 pb-4">
+
+            <p className="payment-label">
+              Identificador do pagamento
+            </p>
+
+            <p className="payment-id text-sm">
+              {payment.id}
+            </p>
+
+          </div>
+
+          {/* PAGAMENTO PENDENTE */}
+
+          {payment.status === "PENDING" && (
+            <>
+
+              {/* AVISO DE SIMULAÇÃO */}
+
+              {payment.simulated && (
+                <div className="payment-warning mb-5 flex items-start gap-3 p-4">
+
+                  <TriangleAlert
+                    size={22}
+                    className="shrink-0"
+                  />
+
+                  <div>
+
+                    <p className="mb-1 font-semibold">
+                      Ambiente de simulação
+                    </p>
+
+                    <p className="text-sm leading-relaxed">
+                      Este pagamento foi gerado em ambiente
+                      de simulação. O código PIX não é válido
+                      para pagamento real.
+                    </p>
+
+                  </div>
+
+                </div>
+              )}
+
+              {/* CÓDIGO PIX */}
+
+              <div className="mb-5">
+
+                <p className="payment-title mb-3 font-semibold">
+                  {payment.simulated
+                    ? "Código PIX simulado"
+                    : "Código PIX"}
+                </p>
+
+                {payment.pixCode ? (
+                  <>
+
+                    <div className="payment-code p-4 text-sm">
+                      {payment.pixCode}
+                    </div>
+
+                    <button
+                      onClick={handleCopyPix}
+                      className="payment-button mt-4 flex w-full items-center justify-center gap-2 px-4 py-3 font-semibold"
+                    >
+                      <Copy size={18} />
+
+                      Copiar código PIX
+                    </button>
+
+                  </>
+                ) : (
+                  <div className="payment-warning p-3 text-sm">
+                    O gateway ainda não disponibilizou
+                    o código PIX.
+                  </div>
+                )}
+
+              </div>
+
+              {/* CONSULTAR PAGAMENTO */}
+
+              <button
+                onClick={handleSync}
+                disabled={syncing}
+                className="payment-button-secondary flex w-full items-center justify-center gap-2 px-4 py-3 font-semibold"
+              >
+
+                <RefreshCw
+                  size={18}
+                  className={syncing ? "animate-spin" : ""}
+                />
+
+                {syncing
+                  ? "Atualizando..."
+                  : "Consultar pagamento"}
+
+              </button>
+
+            </>
+          )}
+
+          {/* PAGAMENTO APROVADO */}
+
+          {payment.status === "APPROVED" && (
+            <div className="payment-success p-6 text-center">
+
+              <CheckCircle2
+                size={48}
+                className="mx-auto mb-4"
+              />
+
+              <p className="text-lg font-semibold">
+                Pagamento confirmado com sucesso!
+              </p>
+
+              <p className="payment-text mt-2 text-sm">
+                {payment.simulated
+                  ? "O pagamento foi aprovado em ambiente de simulação."
+                  : "O pagamento do seu pedido foi aprovado."}
+              </p>
+
+            </div>
+          )}
+
+          {/* NOVA TENTATIVA */}
+
+          {canRetry && (
+            <div className="mt-5">
+
+              <p className="payment-text mb-4 text-sm">
+                Este pagamento não foi concluído.
+                Você pode tentar gerar uma nova tentativa.
+              </p>
+
+              <button
+                onClick={handleRetryPayment}
+                disabled={retrying}
+                className="payment-button flex w-full items-center justify-center gap-2 px-4 py-3 font-semibold"
+              >
+
+                <RefreshCw
+                  size={18}
+                  className={retrying ? "animate-spin" : ""}
+                />
+
+                {retrying
+                  ? "Gerando pagamento..."
+                  : "Tentar novamente"}
+
+              </button>
+
+            </div>
+          )}
+
+        </section>
+      )}
+
+      {/* RETORNO EM CASO DE ERRO */}
+
+      {!payment && error && (
+        <button
+          onClick={() => navigate("/history")}
+          className="payment-button-secondary mt-4 px-5 py-3"
+        >
+          Voltar ao histórico
+        </button>
+      )}
+
+    </div>
+
+  </main>
+);
 }

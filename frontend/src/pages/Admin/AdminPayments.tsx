@@ -34,6 +34,8 @@ import type {
   PaymentSimulationAction,
 } from "../../services/paymentService";
 
+import "./AdminPage.css"
+
 type StatusFilter = "ALL" | PaymentStatus;
 type EnvironmentFilter = "ALL" | "REAL" | "SIMULATED";
 
@@ -47,12 +49,12 @@ const statusLabels: Record<PaymentStatus, string> = {
 };
 
 const statusColors: Record<PaymentStatus, string> = {
-  PENDING: "bg-yellow-500/10 text-yellow-400",
-  APPROVED: "bg-emerald-500/10 text-emerald-400",
-  DECLINED: "bg-red-500/10 text-red-400",
-  FAILED: "bg-red-500/10 text-red-400",
-  CANCELLED: "bg-orange-500/10 text-orange-400",
-  EXPIRED: "bg-slate-500/10 text-slate-400",
+  PENDING: "admin-status-warning",
+  APPROVED: "admin-status-active",
+  DECLINED: "admin-status-inactive",
+  FAILED: "admin-status-inactive",
+  CANCELLED: "admin-status-orange",
+  EXPIRED: "admin-status-neutral",
 };
 
 const orderStatusLabels: Record<string, string> = {
@@ -69,25 +71,25 @@ const simulationActions = [
     action: "approve",
     label: "Aprovar",
     icon: CheckCircle2,
-    color: "border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10",
+    color: "admin-button-secondary",
   },
   {
     action: "decline",
     label: "Recusar",
     icon: XCircle,
-    color: "border-red-500/30 text-red-400 hover:bg-red-500/10",
+    color: "admin-button-danger",
   },
   {
     action: "cancel",
     label: "Cancelar",
     icon: Ban,
-    color: "border-orange-500/30 text-orange-400 hover:bg-orange-500/10",
+    color: "admin-button-orange",
   },
   {
     action: "expire",
     label: "Expirar",
     icon: Clock,
-    color: "border-slate-600 text-slate-400 hover:bg-slate-800",
+    color: "admin-button-neutral",
   },
 ] as const;
 
@@ -331,29 +333,28 @@ export default function AdminPayments() {
       0
     );
 
-  const indicators = [
-    {
-      label: "Total de pagamentos",
-      value: payments.length,
-      color: "text-white",
-    },
-    {
-      label: "Aprovados",
-      value: approvedPayments.length,
-      color: "text-emerald-400",
-    },
-    {
-      label: "Pendentes",
-      value: pendingPayments.length,
-      color: "text-yellow-400",
-    },
-    {
-      label: "Simulados",
-      value: simulatedPayments.length,
-      color: "text-violet-400",
-    },
-  ];
-
+const indicators = [
+  {
+    label: "Total de pagamentos",
+    value: payments.length,
+    color: "admin-metric-value",
+  },
+  {
+    label: "Aprovados",
+    value: approvedPayments.length,
+    color: "admin-metric-value",
+  },
+  {
+    label: "Pendentes",
+    value: pendingPayments.length,
+    color: "admin-metric-warning",
+  },
+  {
+    label: "Simulados",
+    value: simulatedPayments.length,
+    color: "admin-financial-simulated",
+  },
+];
   // Pesquisa e filtros.
   const filteredPayments = payments.filter((payment) => {
     const term = search.trim().toLowerCase();
@@ -399,515 +400,773 @@ export default function AdminPayments() {
     );
   });
 
-  return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      <Header />
+return (
+  <div className="admin-page min-h-screen">
 
-      <main className="mx-auto max-w-7xl px-4 py-10">
+    <Header />
 
-        {/* Voltar */}
-        <button
-          onClick={() => navigate("/admin")}
-          className="mb-8 flex items-center gap-2 text-sm text-slate-400 transition hover:text-emerald-400"
-        >
-          <ArrowLeft size={18} />
-          Voltar à administração
-        </button>
+    <main className="mx-auto max-w-7xl px-4 py-10">
 
-        {/* Cabeçalho */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+      {/* VOLTAR À ADMINISTRAÇÃO */}
 
-          <div className="flex items-center gap-4">
-            <div className="rounded-xl bg-yellow-500/10 p-4 text-yellow-400">
-              <CreditCard size={30} />
-            </div>
+      <button
+        onClick={() => navigate("/admin")}
+        className="admin-link mb-8 flex items-center gap-2 text-sm"
+      >
+        <ArrowLeft size={18} />
+        Voltar à administração
+      </button>
 
-            <div>
-              <h1 className="text-3xl font-bold">
-                Gerenciamento de pagamentos
-              </h1>
+      {/* CABEÇALHO */}
 
-              <p className="mt-2 text-sm text-slate-400">
-                Acompanhe e gerencie as transações PIX.
-              </p>
-            </div>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+
+        <div className="flex items-center gap-4">
+
+          <div className="admin-module-icon shrink-0 p-4">
+            <CreditCard size={30} />
           </div>
 
-          <button
-            onClick={loadPayments}
-            disabled={busy}
-            className="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-sm transition hover:bg-slate-800 disabled:opacity-50"
-          >
-            <RefreshCw
-              size={18}
-              className={loading ? "animate-spin" : ""}
-            />
-            Atualizar
-          </button>
+          <div>
+
+            <h1 className="admin-title text-2xl font-bold sm:text-3xl">
+              Gerenciamento de pagamentos
+            </h1>
+
+            <p className="admin-description mt-2 text-sm">
+              Acompanhe e gerencie as transações PIX.
+            </p>
+
+          </div>
+
         </div>
 
-        {/* Ambiente */}
-        {simulationsEnabled && (
-          <div className="mb-6 flex items-center gap-3 rounded-xl border border-yellow-500/30 bg-yellow-500/10 p-4 text-yellow-400">
-            <FlaskConical size={24} className="shrink-0" />
+        <button
+          onClick={loadPayments}
+          disabled={busy}
+          className="admin-button-secondary flex items-center gap-2 px-4 py-3 text-sm"
+        >
 
-            <div>
-              <p className="font-semibold">
-                Ambiente de simulação habilitado
-              </p>
+          <RefreshCw
+            size={18}
+            className={loading ? "animate-spin" : ""}
+          />
 
-              <p className="mt-1 text-sm">
-                Operações simuladas não movimentam dinheiro real.
-              </p>
-            </div>
+          {loading ? "Atualizando..." : "Atualizar"}
+
+        </button>
+
+      </div>
+
+      {/* AMBIENTE DE SIMULAÇÃO */}
+
+      {simulationsEnabled && (
+
+        <div className="admin-warning mb-6 flex items-center gap-3 p-4">
+
+          <FlaskConical
+            size={24}
+            className="shrink-0"
+          />
+
+          <div>
+
+            <p className="font-semibold">
+              Ambiente de simulação habilitado
+            </p>
+
+            <p className="mt-1 text-sm">
+              Operações simuladas não movimentam dinheiro real.
+            </p>
+
           </div>
-        )}
 
-        {/* Mensagens */}
-        {success && (
+        </div>
+
+      )}
+
+      {/* MENSAGENS DE SUCESSO */}
+
+      {success && (
+
+        <div
+          role="status"
+          className="admin-success mb-6 flex items-center gap-3 p-4"
+        >
+
+          <CheckCircle2
+            size={20}
+            className="shrink-0"
+          />
+
+          {success}
+
+        </div>
+
+      )}
+
+      {/* MENSAGENS DE ERRO */}
+
+      {error && (
+
+        <div
+          role="alert"
+          className="admin-error mb-6 flex items-center gap-3 p-4"
+        >
+
+          <AlertCircle
+            size={20}
+            className="shrink-0"
+          />
+
+          {error}
+
+        </div>
+
+      )}
+
+      {/* INDICADORES */}
+
+      <section className="mb-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+
+        {indicators.map((indicator) => (
+
           <div
-            role="status"
-            className="mb-6 flex items-center gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-400"
+            key={indicator.label}
+            className="admin-card min-w-0 p-4 sm:p-5"
           >
-            <CheckCircle2 size={20} className="shrink-0" />
-            {success}
+
+            <p className="admin-metric-label">
+              {indicator.label}
+            </p>
+
+            <p className={`mt-2 text-3xl font-bold ${indicator.color}`}>
+
+              {loading ? "—" : indicator.value}
+
+            </p>
+
           </div>
-        )}
 
-        {error && (
-          <div
-            role="alert"
-            className="mb-6 flex items-center gap-3 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-400"
-          >
-            <AlertCircle size={20} className="shrink-0" />
-            {error}
-          </div>
-        )}
+        ))}
 
-        {/* Indicadores */}
-        <section className="mb-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {indicators.map((indicator) => (
-            <div
-              key={indicator.label}
-              className="rounded-xl border border-slate-800 bg-slate-900 p-5"
-            >
-              <p className="text-sm text-slate-400">
-                {indicator.label}
-              </p>
+      </section>
 
-              <p className={`mt-2 text-3xl font-bold ${indicator.color}`}>
-                {loading ? "—" : indicator.value}
-              </p>
-            </div>
+      {/* VALORES APROVADOS */}
+
+      <section className="mb-8 grid gap-4 md:grid-cols-2">
+
+        <div className="admin-card p-5">
+
+          <p className="admin-metric-label">
+            Total aprovado — pagamentos reais
+          </p>
+
+          <p className="admin-financial-real mt-2 wrap-break-word text-2xl font-bold sm:text-3xl">
+
+            {loading
+              ? "—"
+              : formatCurrency(realApprovedAmount)}
+
+          </p>
+
+          <p className="admin-text mt-2 text-xs">
+            Considera somente pagamentos não simulados.
+          </p>
+
+        </div>
+
+        <div className="admin-card p-5">
+
+          <p className="admin-metric-label">
+            Total aprovado — pagamentos simulados
+          </p>
+
+          <p className="admin-financial-simulated mt-2 wrap-break-word text-2xl font-bold sm:text-3xl">
+
+            {loading
+              ? "—"
+              : formatCurrency(simulatedApprovedAmount)}
+
+          </p>
+
+          <p className="admin-text mt-2 text-xs">
+            Valores fictícios de testes.
+          </p>
+
+        </div>
+
+      </section>
+
+      {/* PESQUISA E FILTROS */}
+
+      <section className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-center">
+
+        <div className="relative min-w-0 flex-1">
+
+          <Search
+            size={18}
+            className="admin-icon absolute left-3 top-1/2 -translate-y-1/2"
+          />
+
+          <input
+            type="search"
+            aria-label="Pesquisar pagamentos"
+            value={search}
+            onChange={(event) =>
+              setSearch(event.target.value)
+            }
+            placeholder="Pesquisar pagamento, pedido ou cliente..."
+            className="admin-input w-full py-3 pl-10 pr-4"
+          />
+
+        </div>
+
+        <select
+          aria-label="Filtrar por status"
+          value={statusFilter}
+          onChange={(event) =>
+            setStatusFilter(
+              event.target.value as StatusFilter
+            )
+          }
+          className="admin-select px-4 py-3"
+        >
+
+          <option value="ALL">
+            Todos os status
+          </option>
+
+          {Object.entries(statusLabels).map(([value, label]) => (
+
+            <option key={value} value={value}>
+              {label}
+            </option>
+
           ))}
-        </section>
 
-        {/* Valores aprovados */}
-        <section className="mb-8 grid gap-4 md:grid-cols-2">
+        </select>
 
-          <div className="rounded-xl border border-emerald-500/20 bg-slate-900 p-5">
-            <p className="text-sm text-slate-400">
-              Total aprovado — pagamentos reais
-            </p>
+        <select
+          aria-label="Filtrar por ambiente"
+          value={environmentFilter}
+          onChange={(event) =>
+            setEnvironmentFilter(
+              event.target.value as EnvironmentFilter
+            )
+          }
+          className="admin-select px-4 py-3"
+        >
 
-            <p className="mt-2 text-3xl font-bold text-emerald-400">
-              {loading
-                ? "—"
-                : formatCurrency(realApprovedAmount)}
-            </p>
-          </div>
+          <option value="ALL">
+            Todos os ambientes
+          </option>
 
-          <div className="rounded-xl border border-violet-500/20 bg-slate-900 p-5">
-            <p className="text-sm text-slate-400">
-              Total aprovado — pagamentos simulados
-            </p>
+          <option value="REAL">
+            Reais
+          </option>
 
-            <p className="mt-2 text-3xl font-bold text-violet-400">
-              {loading
-                ? "—"
-                : formatCurrency(simulatedApprovedAmount)}
-            </p>
+          <option value="SIMULATED">
+            Simulados
+          </option>
 
-            <p className="mt-2 text-xs text-slate-500">
-              Valores fictícios de testes.
-            </p>
-          </div>
-        </section>
+        </select>
 
-        {/* Pesquisa e filtros */}
-        <section className="mb-6 flex flex-wrap items-center gap-3">
+      </section>
 
-          <div className="relative min-w-0 flex-1">
-            <Search
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
-            />
+      {/* LISTAGEM DE PAGAMENTOS */}
 
-            <input
-              type="search"
-              aria-label="Pesquisar pagamentos"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Pesquisar pagamento, pedido ou cliente..."
-              className="w-full rounded-lg border border-slate-700 bg-slate-900 py-3 pl-10 pr-4 outline-none focus:border-emerald-500"
-            />
-          </div>
+      {loading ? (
 
-          <select
-            aria-label="Filtrar por status"
-            value={statusFilter}
-            onChange={(event) =>
-              setStatusFilter(event.target.value as StatusFilter)
-            }
-            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 outline-none focus:border-emerald-500"
-          >
-            <option value="ALL">Todos os status</option>
+        <div className="admin-loading flex items-center justify-center gap-3 py-16">
 
-            {Object.entries(statusLabels).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
+          <RefreshCw
+            size={24}
+            className="animate-spin"
+          />
 
-          <select
-            aria-label="Filtrar por ambiente"
-            value={environmentFilter}
-            onChange={(event) =>
-              setEnvironmentFilter(
-                event.target.value as EnvironmentFilter
-              )
-            }
-            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 outline-none focus:border-emerald-500"
-          >
-            <option value="ALL">Todos os ambientes</option>
-            <option value="REAL">Reais</option>
-            <option value="SIMULATED">Simulados</option>
-          </select>
-        </section>
+          Carregando pagamentos...
 
-        {/* Listagem */}
-        {loading ? (
-          <div className="flex items-center justify-center gap-3 py-16 text-slate-400">
-            <RefreshCw size={24} className="animate-spin" />
-            Carregando pagamentos...
-          </div>
-        ) : filteredPayments.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-700 py-16 text-center">
-            <CreditCard
-              size={40}
-              className="mx-auto mb-4 text-slate-600"
-            />
+        </div>
 
-            <h3 className="font-semibold">
-              Nenhum pagamento encontrado
-            </h3>
+      ) : filteredPayments.length === 0 ? (
 
-            <p className="mt-2 text-sm text-slate-400">
-              Verifique os filtros selecionados.
-            </p>
-          </div>
-        ) : (
-          <section className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
+        <div className="admin-empty px-4 py-16 text-center">
 
-            {filteredPayments.map((payment) => {
-              const expanded = expandedPayments.includes(
-                payment.id
-              );
+          <CreditCard
+            size={40}
+            className="admin-icon mx-auto mb-4"
+          />
 
-              const canSync =
-                payment.status === "PENDING" &&
-                Boolean(payment.externalId);
+          <h3 className="admin-title font-semibold">
+            Nenhum pagamento encontrado
+          </h3>
 
-              const canSimulate =
-                simulationsEnabled &&
-                payment.simulated &&
-                canSync &&
-                payment.order?.status === "AWAITING_PAYMENT";
+          <p className="admin-text mt-2 text-sm">
+            Verifique os filtros selecionados.
+          </p>
 
-              return (
-                <article
-                  key={payment.id}
-                  className="rounded-xl border border-slate-800 bg-slate-900 p-6"
-                >
+        </div>
 
-                  {/* Identificação */}
-                  <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      ) : (
 
-                    <span
-                      title={payment.id}
-                      className="text-xs text-slate-500"
-                    >
-                      Pagamento #{payment.id.slice(0, 8)}
-                    </span>
+        <section className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
 
-                    <span
-                      className={`rounded-full px-3 py-1 text-xs font-semibold ${statusColors[payment.status]}`}
-                    >
-                      {statusLabels[payment.status]}
-                    </span>
-                  </div>
+          {filteredPayments.map((payment) => {
 
-                  <h2 className="text-xl font-bold">
-                    Pagamento {payment.paymentMethod}
-                  </h2>
+            const expanded = expandedPayments.includes(
+              payment.id
+            );
 
-                  <p className="mt-2 text-3xl font-bold text-emerald-400">
-                    {formatCurrency(payment.amountCents)}
-                  </p>
+            const canSync =
+              payment.status === "PENDING" &&
+              Boolean(payment.externalId);
 
-                  <p className="mt-2 text-xs text-slate-500">
-                    Criado em {formatDate(payment.createdAt)}
-                  </p>
+            const canSimulate =
+              simulationsEnabled &&
+              payment.simulated &&
+              canSync &&
+              payment.order?.status === "AWAITING_PAYMENT";
 
-                  {/* Ambiente */}
-                  <div className="my-4">
-                    {payment.simulated ? (
-                      <div className="flex items-center gap-2 rounded-lg bg-violet-500/10 p-3 text-sm text-violet-400">
-                        <FlaskConical size={18} />
-                        Pagamento simulado
-                      </div>
-                    ) : (
-                      <span className="text-xs text-slate-400">
-                        {payment.externalId
-                          ? "Pagamento não simulado"
-                          : "Sem confirmação do gateway"}
-                      </span>
-                    )}
-                  </div>
+            return (
 
-                  {/* Cliente e pedido */}
-                  <div className="mb-5 grid grid-cols-2 gap-4 border-y border-slate-800 py-4">
+              <article
+                key={payment.id}
+                className="admin-card min-w-0 p-5 sm:p-6"
+              >
 
-                    <div className="min-w-0">
-                      <p className="text-xs text-slate-500">
-                        Cliente
-                      </p>
+                {/* IDENTIFICAÇÃO DO PAGAMENTO */}
 
-                      <p className="mt-1 wrap-break-word text-sm font-medium">
-                        {payment.order?.customer?.name ||
-                          "Não informado"}
-                      </p>
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
 
-                      <p className="mt-1 break-all text-xs text-slate-400">
-                        {payment.order?.customer?.email}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="text-xs text-slate-500">
-                        Pedido
-                      </p>
-
-                      <p className="mt-1 text-sm font-medium">
-                        #{payment.orderId.slice(0, 8)}
-                      </p>
-
-                      <p className="mt-1 text-xs text-slate-400">
-                        {payment.order
-                          ? orderStatusLabels[payment.order.status] ||
-                            payment.order.status
-                          : "Não informado"}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Gateway */}
-                  <div className="mb-5 space-y-2 text-sm">
-
-                    <p className="text-slate-400">
-                      Gateway:{" "}
-                      <span className="text-white">
-                        {payment.provider === "JUNTOS_SE_FAZ"
-                          ? "Juntos e Faz"
-                          : payment.provider}
-                      </span>
-                    </p>
-
-                    <p className="text-slate-400">
-                      Status externo:{" "}
-                      <span className="text-white">
-                        {payment.gatewayStatus || "Não informado"}
-                      </span>
-                    </p>
-                  </div>
-
-                  {/* Detalhes */}
-                  <button
-                    onClick={() => toggleDetails(payment.id)}
-                    aria-expanded={expanded}
-                    className="mb-4 flex w-full items-center justify-between rounded-lg bg-slate-800 px-4 py-3 text-sm font-medium transition hover:bg-slate-700"
+                  <span
+                    title={payment.id}
+                    className="admin-id text-xs"
                   >
-                    {expanded ? "Ocultar detalhes" : "Ver detalhes"}
+                    Pagamento #{payment.id.slice(0, 8)}
+                  </span>
 
-                    {expanded
-                      ? <ChevronUp size={18} />
-                      : <ChevronDown size={18} />}
-                  </button>
+                  <span
+                    className={`admin-status px-3 py-1 font-semibold ${
+                      statusColors[payment.status]
+                    }`}
+                  >
 
-                  {expanded && (
-                    <div className="mb-5 space-y-4 rounded-lg border border-slate-800 bg-slate-950 p-4">
+                    {statusLabels[payment.status]}
 
-                      {[
-                        {
-                          label: "ID interno do pagamento",
-                          value: payment.id,
-                        },
-                        {
-                          label: "ID externo do gateway",
-                          value: payment.externalId,
-                        },
-                        {
-                          label: "ID do pedido",
-                          value: payment.orderId,
-                        },
-                      ].map((item) => (
-                        <div key={item.label}>
-                          <p className="text-xs text-slate-500">
-                            {item.label}
-                          </p>
+                  </span>
 
-                          <div className="mt-1 flex items-center gap-2">
-                            <p className="flex-1 break-all font-mono text-xs">
-                              {item.value || "Não informado"}
-                            </p>
+                </div>
 
-                            {item.value && (
-                              <button
-                                aria-label={`Copiar ${item.label}`}
-                                onClick={() => copyText(item.value!)}
-                                className="rounded-md p-2 text-slate-400 hover:bg-slate-800 hover:text-white"
-                              >
-                                <Copy size={16} />
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      ))}
+                <h2 className="admin-title text-xl font-bold">
 
-                      {payment.order?.projectRequest && (
-                        <div>
-                          <p className="text-xs text-slate-500">
-                            Projeto personalizado
-                          </p>
+                  Pagamento {payment.paymentMethod}
 
-                          <p className="mt-1 wrap-break-word text-sm">
-                            {payment.order.projectRequest.title}
-                          </p>
-                        </div>
-                      )}
+                </h2>
 
-                      {(payment.order?.items?.length ?? 0) > 0 && (
-                        <div>
-                          <p className="mb-2 text-xs text-slate-500">
-                            Serviços adquiridos
-                          </p>
+                <p className="admin-price mt-2 wrap-break-word text-3xl font-bold">
 
-                          {payment.order?.items?.map((item) => (
-                            <div
-                              key={item.id}
-                              className="mb-2 rounded-lg bg-slate-900 p-3"
-                            >
-                              <p className="text-sm">
-                                {item.serviceName}
-                              </p>
+                  {formatCurrency(payment.amountCents)}
 
-                              <p className="mt-1 text-xs text-slate-400">
-                                Quantidade: {item.quantity}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      )}
+                </p>
 
-                      <p className="text-xs text-slate-500">
-                        Última atualização:{" "}
-                        {formatDate(payment.updatedAt)}
-                      </p>
-                    </div>
-                  )}
+                <p className="admin-text mt-2 text-xs">
 
-                  {/* Sincronização */}
-                  {canSync && (
-                    <button
-                      onClick={() => handleSync(payment)}
-                      disabled={busy}
-                      className="mb-4 flex w-full items-center justify-center gap-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-4 py-3 text-sm font-medium text-blue-400 transition hover:bg-blue-500/20 disabled:opacity-50"
-                    >
-                      <RefreshCw
+                  Criado em {formatDate(payment.createdAt)}
+
+                </p>
+
+                {/* AMBIENTE DO PAGAMENTO */}
+
+                <div className="my-4">
+
+                  {payment.simulated ? (
+
+                    <div className="admin-info flex items-center gap-2 p-3 text-sm">
+
+                      <FlaskConical
                         size={18}
-                        className={
-                          processingId === payment.id
-                            ? "animate-spin"
-                            : ""
-                        }
+                        className="shrink-0"
                       />
 
-                      {processingId === payment.id
-                        ? "Processando..."
-                        : "Sincronizar pagamento"}
-                    </button>
-                  )}
+                      Pagamento simulado
 
-                  {/* Simulações */}
-                  {canSimulate && (
-                    <div className="border-t border-slate-800 pt-4">
-
-                      <p className="mb-3 flex items-center gap-2 text-sm font-medium text-yellow-400">
-                        <FlaskConical size={16} />
-                        Simular operação
-                      </p>
-
-                      <div className="grid grid-cols-2 gap-2">
-                        {simulationActions.map((item) => {
-                          const Icon = item.icon;
-
-                          return (
-                            <button
-                              key={item.action}
-                              onClick={() =>
-                                handleSimulation(
-                                  payment,
-                                  item.action
-                                )
-                              }
-                              disabled={busy}
-                              className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-medium transition disabled:opacity-50 ${item.color}`}
-                            >
-                              <Icon size={16} />
-                              {item.label}
-                            </button>
-                          );
-                        })}
-                      </div>
                     </div>
+
+                  ) : (
+
+                    <span className="admin-text text-xs">
+
+                      {payment.externalId
+                        ? "Pagamento não simulado"
+                        : "Sem confirmação do gateway"}
+
+                    </span>
+
                   )}
 
-                  {payment.status === "PENDING" &&
-                    !payment.externalId && (
-                      <div className="rounded-lg bg-yellow-500/10 p-3 text-sm text-yellow-400">
-                        Pagamento sem identificador externo.
+                </div>
+
+                {/* CLIENTE E PEDIDO */}
+
+                <div className="admin-divider mb-5 grid grid-cols-2 gap-4 pt-4">
+
+                  <div className="min-w-0">
+
+                    <p className="admin-metric-label">
+                      Cliente
+                    </p>
+
+                    <p className="mt-1 wrap-break-word text-sm font-medium">
+
+                      {payment.order?.customer?.name ||
+                        "Não informado"}
+
+                    </p>
+
+                    <p className="admin-text mt-1 break-all text-xs">
+
+                      {payment.order?.customer?.email}
+
+                    </p>
+
+                  </div>
+
+                  <div className="min-w-0">
+
+                    <p className="admin-metric-label">
+                      Pedido
+                    </p>
+
+                    <p className="admin-id mt-1 text-sm font-medium">
+
+                      #{payment.orderId.slice(0, 8)}
+
+                    </p>
+
+                    <p className="admin-text mt-1 text-xs">
+
+                      {payment.order
+                        ? orderStatusLabels[payment.order.status] ||
+                          payment.order.status
+                        : "Não informado"}
+
+                    </p>
+
+                  </div>
+
+                </div>
+
+                {/* INFORMAÇÕES DO GATEWAY */}
+
+                <div className="admin-divider mb-5 space-y-2 pt-4 text-sm">
+
+                  <p className="admin-text">
+
+                    Gateway:{" "}
+
+                    <span className="admin-title">
+
+                      {payment.provider === "JUNTOS_SE_FAZ"
+                        ? "Juntos e Faz"
+                        : payment.provider}
+
+                    </span>
+
+                  </p>
+
+                  <p className="admin-text">
+
+                    Status externo:{" "}
+
+                    <span className="admin-id">
+
+                      {payment.gatewayStatus || "Não informado"}
+
+                    </span>
+
+                  </p>
+
+                </div>
+
+                {/* EXPANDIR DETALHES */}
+
+                <button
+                  onClick={() => toggleDetails(payment.id)}
+                  aria-expanded={expanded}
+                  className="admin-button-secondary mb-4 flex w-full items-center justify-between px-4 py-3 text-sm font-medium"
+                >
+
+                  {expanded
+                    ? "Ocultar detalhes"
+                    : "Ver detalhes"}
+
+                  {expanded
+                    ? <ChevronUp size={18} />
+                    : <ChevronDown size={18} />}
+
+                </button>
+
+                {/* DETALHES DO PAGAMENTO */}
+
+                {expanded && (
+
+                  <div className="admin-inner-card mb-5 space-y-4 p-4">
+
+                    {[
+                      {
+                        label: "ID interno do pagamento",
+                        value: payment.id,
+                      },
+                      {
+                        label: "ID externo do gateway",
+                        value: payment.externalId,
+                      },
+                      {
+                        label: "ID do pedido",
+                        value: payment.orderId,
+                      },
+                    ].map((item) => (
+
+                      <div key={item.label}>
+
+                        <p className="admin-metric-label">
+
+                          {item.label}
+
+                        </p>
+
+                        <div className="mt-1 flex items-center gap-2">
+
+                          <p className="admin-id min-w-0 flex-1 break-all text-xs">
+
+                            {item.value || "Não informado"}
+
+                          </p>
+
+                          {item.value && (
+
+                            <button
+                              aria-label={`Copiar ${item.label}`}
+                              onClick={() => copyText(item.value!)}
+                              className="admin-copy shrink-0 p-2"
+                            >
+
+                              <Copy size={16} />
+
+                            </button>
+
+                          )}
+
+                        </div>
+
                       </div>
+
+                    ))}
+
+                    {/* PROJETO PERSONALIZADO */}
+
+                    {payment.order?.projectRequest && (
+
+                      <div>
+
+                        <p className="admin-metric-label">
+                          Projeto personalizado
+                        </p>
+
+                        <p className="admin-title mt-1 wrap-break-word text-sm">
+
+                          {payment.order.projectRequest.title}
+
+                        </p>
+
+                      </div>
+
                     )}
 
-                  {payment.status !== "PENDING" && (
-                    <div className="rounded-lg bg-slate-800/60 p-3 text-center text-sm text-slate-400">
-                      Pagamento finalizado. Nenhuma ação disponível.
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </section>
-        )}
+                    {/* SERVIÇOS ADQUIRIDOS */}
 
-        {!loading && (
-          <p className="mt-6 text-sm text-slate-500">
-            Exibindo {filteredPayments.length} de{" "}
-            {payments.length} pagamentos.
-          </p>
-        )}
-      </main>
-    </div>
-  );
+                    {(payment.order?.items?.length ?? 0) > 0 && (
+
+                      <div>
+
+                        <p className="admin-metric-label mb-2">
+                          Serviços adquiridos
+                        </p>
+
+                        {payment.order?.items?.map((item) => (
+
+                          <div
+                            key={item.id}
+                            className="admin-card mb-2 p-3"
+                          >
+
+                            <p className="wrap-break-word text-sm">
+
+                              {item.serviceName}
+
+                            </p>
+
+                            <p className="admin-text mt-1 text-xs">
+
+                              Quantidade: {item.quantity}
+
+                            </p>
+
+                          </div>
+
+                        ))}
+
+                      </div>
+
+                    )}
+
+                    <p className="admin-text text-xs">
+
+                      Última atualização:{" "}
+                      {formatDate(payment.updatedAt)}
+
+                    </p>
+
+                  </div>
+
+                )}
+
+                {/* SINCRONIZAR PAGAMENTO */}
+
+                {canSync && (
+
+                  <button
+                    onClick={() => handleSync(payment)}
+                    disabled={busy}
+                    className="admin-button-info mb-4 flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-medium"
+                  >
+
+                    <RefreshCw
+                      size={18}
+                      className={
+                        processingId === payment.id
+                          ? "animate-spin"
+                          : ""
+                      }
+                    />
+
+                    {processingId === payment.id
+                      ? "Processando..."
+                      : "Sincronizar pagamento"}
+
+                  </button>
+
+                )}
+
+                {/* SIMULAÇÕES ADMINISTRATIVAS */}
+
+                {canSimulate && (
+
+                  <div className="admin-divider pt-4">
+
+                    <p className="admin-metric-warning mb-3 flex items-center gap-2 text-sm font-medium">
+
+                      <FlaskConical size={16} />
+
+                      Simular operação
+
+                    </p>
+
+                    <div className="grid grid-cols-2 gap-2">
+
+                      {simulationActions.map((item) => {
+
+                        const Icon = item.icon;
+
+                        return (
+
+                          <button
+                            key={item.action}
+                            onClick={() =>
+                              handleSimulation(
+                                payment,
+                                item.action
+                              )
+                            }
+                            disabled={busy}
+                            className={`flex items-center justify-center gap-2 px-3 py-3 text-sm font-medium ${item.color}`}
+                          >
+
+                            <Icon
+                              size={16}
+                              className="shrink-0"
+                            />
+
+                            {item.label}
+
+                          </button>
+
+                        );
+
+                      })}
+
+                    </div>
+
+                  </div>
+
+                )}
+
+                {/* PAGAMENTO SEM IDENTIFICADOR EXTERNO */}
+
+                {payment.status === "PENDING" &&
+                  !payment.externalId && (
+
+                    <div className="admin-warning flex items-center gap-2 p-3 text-sm">
+
+                      <AlertCircle
+                        size={18}
+                        className="shrink-0"
+                      />
+
+                      Pagamento sem identificador externo.
+
+                    </div>
+
+                  )}
+
+                {/* PAGAMENTO FINALIZADO */}
+
+                {payment.status !== "PENDING" && (
+
+                  <div className="admin-finalized p-3 text-center text-sm">
+
+                    Pagamento finalizado. Nenhuma ação disponível.
+
+                  </div>
+
+                )}
+
+              </article>
+
+            );
+
+          })}
+
+        </section>
+
+      )}
+
+      {/* CONTADOR DE RESULTADOS */}
+
+      {!loading && (
+
+        <p className="admin-text mt-6 text-sm">
+
+          Exibindo {filteredPayments.length} de{" "}
+          {payments.length} pagamentos.
+
+        </p>
+
+      )}
+
+    </main>
+
+  </div>
+);
 }

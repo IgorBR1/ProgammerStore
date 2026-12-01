@@ -1,0 +1,105 @@
+.register-page{
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.register-card{
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.register-title {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.register-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.register-description {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.register-icon{
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+}
+
+.register-text {
+    color: var(--text-secondary);
+}
+
+.register-input-container {
+    display: flex;
+    align-items: center;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s;
+}
+
+.register-input-container:focus-within {
+    border-color: var(--primary);
+}
+
+.register-input {
+    width: 100%;
+    min-width: 0;
+    background-color: transparent;
+    color: var(--text);
+    outline: none;
+    font-family: var(--font-mono);
+}
+
+.register-input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.register-input-icon {
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.register-button {
+    background-color: var(--primary);
+    color: var(--background);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    transition: background-color 0.2s;
+}
+
+.register-button:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.register-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.register-link {
+    color: var(--primary);
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+
+.register-link:hover {
+    color: var(--primary-hover);
+}
+
+.register-error {
+    color: var(--error);
+    border: 1px solid var(--error);
+    border-radius: var(--radius);
+    background-color: color-mix(
+        in srgb, var(--error) 8%, transparent
+    );
+}

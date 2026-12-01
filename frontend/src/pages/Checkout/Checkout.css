@@ -1,15 +1,15 @@
-.checkout.page{
+.checkout-page{
     background-color: var(--background);
     color: var(--text);
 }
 
-.checkout.card{
+.checkout-card{
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
 }
 
-.checkout.title {
+.checkout-title {
     color: var(--primary-hover);
     font-family: var(--font-mono);
 }
@@ -55,4 +55,24 @@
 
 .checkout-quantity {
     color: var(--text-secondary);
+}
+
+.checkout-price {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.checkout-total {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+
+.checkout-error {
+    color: var(--error);
+    border: 1px solid var(--error);
+    border-radius: var(--radius);
+    background-color: color-mix(
+        in srgb, var(--error) 8%, transparent
+    );
 }

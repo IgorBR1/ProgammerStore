@@ -17,6 +17,8 @@ import {
   AlertCircle,
 } from "lucide-react";
 
+import "./AdminPage.css";
+
 import { useNavigate } from "react-router-dom";
 import { isAxiosError } from "axios";
 
@@ -41,7 +43,7 @@ const initialForm = {
 };
 
 const inputClass =
-  "w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-emerald-500";
+  "admin-input w-full px-4 py-3";
 
 function formatCurrency(cents: number) {
   return (cents / 100).toLocaleString("pt-BR", {
@@ -317,400 +319,493 @@ export default function AdminServices() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      <Header />
+  <div className="admin-page min-h-screen">
 
-      <main className="mx-auto max-w-7xl px-4 py-10">
+    <Header />
 
-        {/* Voltar */}
-        <button
-          onClick={() => navigate("/admin")}
-          className="mb-8 flex items-center gap-2 text-sm text-slate-400 transition hover:text-emerald-400"
-        >
-          <ArrowLeft size={18} />
-          Voltar à administração
-        </button>
+    <main className="mx-auto max-w-7xl px-4 py-10">
 
-        {/* Cabeçalho */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+      {/* VOLTAR À ADMINISTRAÇÃO */}
 
-          <div className="flex items-center gap-4">
-            <div className="rounded-xl bg-emerald-500/10 p-4 text-emerald-400">
-              <Store size={30} />
-            </div>
+      <button
+        onClick={() => navigate("/admin")}
+        className="admin-link mb-8 flex items-center gap-2 text-sm"
+      >
+        <ArrowLeft size={18} />
+        Voltar à administração
+      </button>
 
-            <div>
-              <h1 className="text-3xl font-bold">
-                Gerenciamento de serviços
-              </h1>
+      {/* CABEÇALHO */}
 
-              <p className="mt-2 text-sm text-slate-400">
-                Gerencie os serviços disponíveis no catálogo.
-              </p>
-            </div>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+
+        <div className="flex items-center gap-4">
+
+          <div className="admin-module-icon shrink-0 p-4">
+            <Store size={30} />
           </div>
 
-          <button
-            onClick={openCreateForm}
-            disabled={busy || showForm}
-            className="flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
-          >
-            <Plus size={20} />
-            Novo serviço
-          </button>
+          <div>
+
+            <h1 className="admin-title text-2xl font-bold sm:text-3xl">
+              Gerenciamento de serviços
+            </h1>
+
+            <p className="admin-description mt-2 text-sm">
+              Gerencie os serviços disponíveis no catálogo.
+            </p>
+
+          </div>
+
         </div>
 
-        {/* Mensagens */}
-        {success && (
-          <div
-            role="status"
-            className="mb-6 flex items-center gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-400"
+        <button
+          onClick={openCreateForm}
+          disabled={busy || showForm}
+          className="admin-button flex items-center gap-2 px-5 py-3 font-semibold"
+        >
+          <Plus size={20} />
+          Novo serviço
+        </button>
+
+      </div>
+
+      {/* MENSAGENS DE SUCESSO */}
+
+      {success && (
+        <div
+          role="status"
+          className="admin-success mb-6 flex items-center gap-3 p-4"
+        >
+          <CheckCircle2
+            size={20}
+            className="shrink-0"
+          />
+
+          {success}
+        </div>
+      )}
+
+      {/* MENSAGENS DE ERRO */}
+
+      {error && (
+        <div
+          role="alert"
+          className="admin-error mb-6 flex items-center gap-3 p-4"
+        >
+          <AlertCircle
+            size={20}
+            className="shrink-0"
+          />
+
+          {error}
+        </div>
+      )}
+
+      {/* INDICADORES */}
+
+      <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+        <div className="admin-card p-5">
+
+          <p className="admin-metric-label">
+            Total de serviços
+          </p>
+
+          <p className="admin-metric-value mt-2 text-3xl font-bold">
+            {loading ? "—" : totalServices}
+          </p>
+
+        </div>
+
+        <div className="admin-card p-5">
+
+          <p className="admin-metric-label">
+            Serviços ativos
+          </p>
+
+          <p className="admin-metric-value mt-2 text-3xl font-bold">
+            {loading ? "—" : activeServices}
+          </p>
+
+        </div>
+
+        <div className="admin-card p-5">
+
+          <p className="admin-metric-label">
+            Serviços inativos
+          </p>
+
+          <p className="admin-metric-danger mt-2 text-3xl font-bold">
+            {loading ? "—" : inactiveServices}
+          </p>
+
+        </div>
+
+      </section>
+
+      {/* FORMULÁRIO DE CADASTRO E EDIÇÃO */}
+
+      {showForm && (
+        <section className="admin-card mb-8 p-6">
+
+          <div className="mb-6 flex items-center justify-between gap-3">
+
+            <h2 className="admin-title text-xl font-bold">
+              {editingService
+                ? "Editar serviço"
+                : "Cadastrar serviço"}
+            </h2>
+
+            <button
+              onClick={closeForm}
+              disabled={saving}
+              aria-label="Fechar formulário"
+              className="admin-close"
+            >
+              <X size={22} />
+            </button>
+
+          </div>
+
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-5"
           >
-            <CheckCircle2 size={20} className="shrink-0" />
-            {success}
-          </div>
-        )}
 
-        {error && (
-          <div
-            role="alert"
-            className="mb-6 flex items-center gap-3 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-400"
-          >
-            <AlertCircle size={20} className="shrink-0" />
-            {error}
-          </div>
-        )}
+            {/* NOME DO SERVIÇO */}
 
-        {/* Indicadores */}
-        <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
 
-          <div className="rounded-xl border border-slate-800 bg-slate-900 p-5">
-            <p className="text-sm text-slate-400">
-              Total de serviços
-            </p>
-
-            <p className="mt-2 text-3xl font-bold">
-              {loading ? "—" : totalServices}
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-slate-800 bg-slate-900 p-5">
-            <p className="text-sm text-slate-400">
-              Serviços ativos
-            </p>
-
-            <p className="mt-2 text-3xl font-bold text-emerald-400">
-              {loading ? "—" : activeServices}
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-slate-800 bg-slate-900 p-5">
-            <p className="text-sm text-slate-400">
-              Serviços inativos
-            </p>
-
-            <p className="mt-2 text-3xl font-bold text-red-400">
-              {loading ? "—" : inactiveServices}
-            </p>
-          </div>
-        </section>
-
-        {/* Formulário */}
-        {showForm && (
-          <section className="mb-8 rounded-xl border border-slate-700 bg-slate-900 p-6">
-
-            <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-xl font-bold">
-                {editingService
-                  ? "Editar serviço"
-                  : "Cadastrar serviço"}
-              </h2>
-
-              <button
-                onClick={closeForm}
-                disabled={saving}
-                aria-label="Fechar formulário"
-                className="text-slate-400 hover:text-white disabled:opacity-50"
+              <label
+                htmlFor="service-name"
+                className="admin-label"
               >
-                <X size={22} />
-              </button>
+                Nome do serviço
+              </label>
+
+              <input
+                id="service-name"
+                type="text"
+                required
+                disabled={saving}
+                value={form.name}
+                onChange={(event) =>
+                  setForm({
+                    ...form,
+                    name: event.target.value,
+                  })
+                }
+                placeholder="Ex.: Desenvolvimento de Landing Page"
+                className={inputClass}
+              />
+
             </div>
 
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-5"
-            >
-              <div>
-                <label
-                  htmlFor="service-name"
-                  className="mb-2 block text-sm font-medium"
-                >
-                  Nome do serviço
-                </label>
+            {/* DESCRIÇÃO */}
 
-                <input
-                  id="service-name"
-                  type="text"
-                  required
-                  disabled={saving}
-                  value={form.name}
-                  onChange={(event) =>
-                    setForm({
-                      ...form,
-                      name: event.target.value,
-                    })
-                  }
-                  placeholder="Ex.: Desenvolvimento de Landing Page"
-                  className={inputClass}
-                />
-              </div>
+            <div>
 
-              <div>
-                <label
-                  htmlFor="service-description"
-                  className="mb-2 block text-sm font-medium"
-                >
-                  Descrição
-                </label>
+              <label
+                htmlFor="service-description"
+                className="admin-label"
+              >
+                Descrição
+              </label>
 
-                <textarea
-                  id="service-description"
-                  required
-                  disabled={saving}
-                  rows={4}
-                  value={form.description}
-                  onChange={(event) =>
-                    setForm({
-                      ...form,
-                      description: event.target.value,
-                    })
-                  }
-                  placeholder="Descreva o serviço oferecido."
-                  className={`${inputClass} resize-y`}
-                />
-              </div>
+              <textarea
+                id="service-description"
+                required
+                disabled={saving}
+                rows={4}
+                value={form.description}
+                onChange={(event) =>
+                  setForm({
+                    ...form,
+                    description: event.target.value,
+                  })
+                }
+                placeholder="Descreva o serviço oferecido."
+                className={`${inputClass} resize-y`}
+              />
 
-              <div>
-                <label
-                  htmlFor="service-price"
-                  className="mb-2 block text-sm font-medium"
-                >
-                  Preço (R$)
-                </label>
+            </div>
 
-                <input
-                  id="service-price"
-                  type="text"
-                  inputMode="decimal"
-                  required
-                  disabled={saving}
-                  value={form.price}
-                  onChange={(event) =>
-                    setForm({
-                      ...form,
-                      price: event.target.value,
-                    })
-                  }
-                  placeholder="1500,00"
-                  className={inputClass}
-                />
+            {/* PREÇO */}
 
-                <p className="mt-2 text-xs text-slate-500">
-                  Informe o valor em reais, sem separador de milhar.
-                </p>
-              </div>
+            <div>
 
-              <div className="flex flex-wrap justify-end gap-3">
+              <label
+                htmlFor="service-price"
+                className="admin-label"
+              >
+                Preço (R$)
+              </label>
 
-                <button
-                  type="button"
-                  onClick={closeForm}
-                  disabled={saving}
-                  className="rounded-lg bg-slate-800 px-5 py-3 text-sm font-semibold transition hover:bg-slate-700 disabled:opacity-50"
-                >
-                  Cancelar
-                </button>
+              <input
+                id="service-price"
+                type="text"
+                inputMode="decimal"
+                required
+                disabled={saving}
+                value={form.price}
+                onChange={(event) =>
+                  setForm({
+                    ...form,
+                    price: event.target.value,
+                  })
+                }
+                placeholder="1500,00"
+                className={inputClass}
+              />
 
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
-                >
-                  <Save size={18} />
+              <p className="admin-text mt-2 text-xs">
+                Informe o valor em reais, sem separador de milhar.
+              </p>
 
-                  {saving
-                    ? "Salvando..."
-                    : "Salvar serviço"}
-                </button>
-              </div>
-            </form>
-          </section>
-        )}
+            </div>
 
-        {/* Pesquisa e filtros */}
-        <section className="mb-6 flex flex-wrap items-center gap-3">
+            {/* AÇÕES DO FORMULÁRIO */}
 
-          <div className="relative min-w-0 flex-1">
-            <Search
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
-            />
+            <div className="admin-divider flex flex-wrap justify-end gap-3 pt-5">
 
-            <input
-              type="search"
-              aria-label="Pesquisar serviços"
-              value={search}
-              onChange={(event) =>
-                setSearch(event.target.value)
-              }
-              placeholder="Pesquisar serviços..."
-              className="w-full rounded-lg border border-slate-700 bg-slate-900 py-3 pl-10 pr-4 outline-none focus:border-emerald-500"
-            />
-          </div>
+              <button
+                type="button"
+                onClick={closeForm}
+                disabled={saving}
+                className="admin-button-secondary px-5 py-3 text-sm font-semibold"
+              >
+                Cancelar
+              </button>
 
-          <select
-            aria-label="Filtrar serviços"
-            value={filter}
+              <button
+                type="submit"
+                disabled={busy}
+                className="admin-button flex items-center gap-2 px-5 py-3 text-sm font-semibold"
+              >
+
+                <Save size={18} />
+
+                {saving
+                  ? "Salvando..."
+                  : "Salvar serviço"}
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </section>
+      )}
+
+      {/* PESQUISA E FILTROS */}
+
+      <section className="mb-6 flex flex-wrap items-center gap-3">
+
+        <div className="relative min-w-0 flex-1">
+
+          <Search
+            size={18}
+            className="admin-icon absolute left-3 top-1/2 -translate-y-1/2"
+          />
+
+          <input
+            type="search"
+            aria-label="Pesquisar serviços"
+            value={search}
             onChange={(event) =>
-              setFilter(event.target.value as ServiceFilter)
+              setSearch(event.target.value)
             }
-            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 outline-none focus:border-emerald-500"
-          >
-            <option value="ALL">Todos</option>
-            <option value="ACTIVE">Ativos</option>
-            <option value="INACTIVE">Inativos</option>
-          </select>
+            placeholder="Pesquisar serviços..."
+            className="admin-input w-full py-3 pl-10 pr-4"
+          />
 
-          <button
-            onClick={loadServices}
-            disabled={busy || showForm}
-            className="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-sm transition hover:bg-slate-800 disabled:opacity-50"
-          >
-            <RefreshCw
-              size={18}
-              className={loading ? "animate-spin" : ""}
-            />
+        </div>
 
-            Atualizar
-          </button>
+        <select
+          aria-label="Filtrar serviços"
+          value={filter}
+          onChange={(event) =>
+            setFilter(event.target.value as ServiceFilter)
+          }
+          className="admin-select px-4 py-3"
+        >
+          <option value="ALL">Todos</option>
+          <option value="ACTIVE">Ativos</option>
+          <option value="INACTIVE">Inativos</option>
+        </select>
+
+        <button
+          onClick={loadServices}
+          disabled={busy || showForm}
+          className="admin-button-secondary flex items-center gap-2 px-4 py-3 text-sm"
+        >
+
+          <RefreshCw
+            size={18}
+            className={loading ? "animate-spin" : ""}
+          />
+
+          Atualizar
+
+        </button>
+
+      </section>
+
+      {/* LISTAGEM DE SERVIÇOS */}
+
+      {loading ? (
+
+        <div className="admin-loading flex items-center justify-center gap-3 py-16">
+
+          <RefreshCw
+            size={24}
+            className="animate-spin"
+          />
+
+          Carregando serviços...
+
+        </div>
+
+      ) : filteredServices.length === 0 ? (
+
+        <div className="admin-empty px-4 py-16 text-center">
+
+          <Store
+            size={40}
+            className="admin-icon mx-auto mb-4"
+          />
+
+          <h3 className="admin-title font-semibold">
+            Nenhum serviço encontrado
+          </h3>
+
+          <p className="admin-text mt-2 text-sm">
+            Verifique os filtros ou cadastre um novo serviço.
+          </p>
+
+        </div>
+
+      ) : (
+
+        <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+
+          {filteredServices.map((service) => (
+
+            <article
+              key={service.id}
+              className="admin-card flex min-w-0 flex-col p-5"
+            >
+
+              {/* IDENTIFICAÇÃO DO SERVIÇO */}
+
+              <div className="mb-4 flex flex-wrap items-start gap-4">
+
+                <div className="admin-module-icon shrink-0 p-3">
+                  <Code2 size={24} />
+                </div>
+
+                <div className="min-w-0 flex-1">
+
+                  <h3 className="admin-title wrap-break-word text-lg font-bold">
+                    {service.name}
+                  </h3>
+
+                  <p
+                    title={service.id}
+                    className="admin-id mt-1 text-xs"
+                  >
+                    ID: {service.id.slice(0, 8)}
+                  </p>
+
+                </div>
+
+                <span
+                  className={`admin-status shrink-0 px-3 py-1 font-semibold ${
+                    service.isActive
+                      ? "admin-status-active"
+                      : "admin-status-inactive"
+                  }`}
+                >
+                  {service.isActive
+                    ? "Ativo"
+                    : "Inativo"}
+                </span>
+
+              </div>
+
+              {/* DESCRIÇÃO */}
+
+              <p className="admin-text mb-5 flex-1 whitespace-pre-wrap wrap-break-word text-sm leading-relaxed">
+                {service.description}
+              </p>
+
+              {/* PREÇO */}
+
+              <p className="admin-price mb-5 text-2xl font-bold">
+                {formatCurrency(service.priceCents)}
+              </p>
+
+              {/* AÇÕES ADMINISTRATIVAS */}
+
+              <div className="admin-divider flex flex-wrap justify-end gap-3 pt-4">
+
+                <button
+                  onClick={() => openEditForm(service)}
+                  disabled={busy || showForm}
+                  className="admin-button-secondary flex items-center gap-2 px-4 py-2 text-sm font-medium"
+                >
+
+                  <Pencil size={16} />
+
+                  Editar
+
+                </button>
+
+                <button
+                  onClick={() =>
+                    handleToggleStatus(service)
+                  }
+                  disabled={busy || showForm}
+                  className={`flex items-center gap-2 px-4 py-2 text-sm font-medium ${
+                    service.isActive
+                      ? "admin-button-danger"
+                      : "admin-button-secondary"
+                  }`}
+                >
+
+                  <Power size={16} />
+
+                  {processingId === service.id
+                    ? "Processando..."
+                    : service.isActive
+                      ? "Desativar"
+                      : "Reativar"}
+
+                </button>
+
+              </div>
+
+            </article>
+
+          ))}
+
         </section>
 
-        {/* Listagem */}
-        {loading ? (
-          <div className="flex items-center justify-center gap-3 py-16 text-slate-400">
-            <RefreshCw
-              size={24}
-              className="animate-spin"
-            />
-            Carregando serviços...
-          </div>
-        ) : filteredServices.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-700 py-16 text-center">
+      )}
 
-            <Store
-              size={40}
-              className="mx-auto mb-4 text-slate-600"
-            />
+      {/* CONTADOR DE RESULTADOS */}
 
-            <h3 className="font-semibold">
-              Nenhum serviço encontrado
-            </h3>
+      {!loading && (
+        <p className="admin-text mt-6 text-sm">
+          Exibindo {filteredServices.length} de{" "}
+          {totalServices} serviços.
+        </p>
+      )}
 
-            <p className="mt-2 text-sm text-slate-400">
-              Verifique os filtros ou cadastre um novo serviço.
-            </p>
-          </div>
-        ) : (
-          <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    </main>
 
-            {filteredServices.map((service) => (
-              <article
-                key={service.id}
-                className="flex flex-col rounded-xl border border-slate-800 bg-slate-900 p-5"
-              >
-                <div className="mb-4 flex items-start gap-4">
-
-                  <div className="rounded-lg bg-slate-800 p-3 text-emerald-400">
-                    <Code2 size={24} />
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <h3 className="wrap-break-word text-lg font-bold">
-                      {service.name}
-                    </h3>
-
-                    <p
-                      title={service.id}
-                      className="mt-1 text-xs text-slate-500"
-                    >
-                      ID: {service.id.slice(0, 8)}
-                    </p>
-                  </div>
-
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                      service.isActive
-                        ? "bg-emerald-500/10 text-emerald-400"
-                        : "bg-red-500/10 text-red-400"
-                    }`}
-                  >
-                    {service.isActive
-                      ? "Ativo"
-                      : "Inativo"}
-                  </span>
-                </div>
-
-                <p className="mb-5 flex-1 whitespace-pre-wrap wrap-break-word text-sm leading-relaxed text-slate-400">
-                  {service.description}
-                </p>
-
-                <p className="mb-5 text-2xl font-bold text-emerald-400">
-                  {formatCurrency(service.priceCents)}
-                </p>
-
-                <div className="flex flex-wrap justify-end gap-3 border-t border-slate-800 pt-4">
-
-                  <button
-                    onClick={() => openEditForm(service)}
-                    disabled={busy || showForm}
-                    className="flex items-center gap-2 rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium transition hover:bg-slate-700 disabled:opacity-50"
-                  >
-                    <Pencil size={16} />
-                    Editar
-                  </button>
-
-                  <button
-                    onClick={() =>
-                      handleToggleStatus(service)
-                    }
-                    disabled={busy || showForm}
-                    className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-50 ${
-                      service.isActive
-                        ? "bg-red-500/10 text-red-400 hover:bg-red-500/20"
-                        : "bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20"
-                    }`}
-                  >
-                    <Power size={16} />
-
-                    {processingId === service.id
-                      ? "Processando..."
-                      : service.isActive
-                        ? "Desativar"
-                        : "Reativar"}
-                  </button>
-                </div>
-              </article>
-            ))}
-          </section>
-        )}
-
-        {!loading && (
-          <p className="mt-6 text-sm text-slate-500">
-            Exibindo {filteredServices.length} de{" "}
-            {totalServices} serviços.
-          </p>
-        )}
-      </main>
-    </div>
-  );
+  </div>
+);
 }

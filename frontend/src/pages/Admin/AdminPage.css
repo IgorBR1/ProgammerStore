@@ -1,0 +1,463 @@
+
+.admin-page {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.admin-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.admin-title {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.admin-description {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.admin-text {
+    color: var(--text-secondary);
+}
+
+.admin-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.admin-icon {
+    color: var(--primary);
+}
+
+.admin-divider {
+    border-top: 1px solid var(--border);
+}
+
+.admin-divider-bottom {
+    border-bottom: 1px solid var(--border);
+}
+
+
+
+.admin-link {
+    color: var(--text-secondary);
+    transition: color 0.2s;
+}
+
+.admin-link:hover {
+    color: var(--primary-hover);
+}
+
+
+
+.admin-module-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.admin-module-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+}
+
+.admin-module-icon {
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+}
+
+
+
+.admin-metric-label {
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+}
+
+.admin-metric-value {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.admin-price {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.admin-id {
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    overflow-wrap: anywhere;
+}
+
+
+
+.admin-input {
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.admin-input:focus {
+    border-color: var(--primary);
+}
+
+.admin-input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.admin-select {
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+}
+
+.admin-select:focus {
+    border-color: var(--primary);
+}
+
+.admin-select option {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+
+
+.admin-button {
+    background-color: var(--primary);
+    color: var(--background);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.admin-button:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.admin-button-secondary {
+    background-color: transparent;
+    color: var(--primary-hover);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.admin-button-secondary:hover:not(:disabled) {
+    background-color: var(--primary);
+    color: var(--background);
+}
+
+.admin-button-danger {
+    background-color: transparent;
+    color: var(--error);
+    border: 1px solid var(--error);
+    border-radius: var(--radius);
+    transition: background-color 0.2s;
+}
+
+.admin-button-danger:hover:not(:disabled) {
+    background-color: color-mix(
+        in srgb, var(--error) 15%, transparent
+    );
+}
+
+.admin-button:disabled,
+.admin-button-secondary:disabled,
+.admin-button-danger:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+
+.admin-loading {
+    color: var(--primary);
+    font-family: var(--font-mono);
+}
+
+.admin-error {
+    color: var(--error);
+    border: 1px solid var(--error);
+    border-radius: var(--radius);
+    background-color: color-mix(
+        in srgb, var(--error) 8%, transparent
+    );
+}
+
+.admin-success {
+    color: var(--success);
+    border: 1px solid var(--success);
+    border-radius: var(--radius);
+    background-color: color-mix(
+        in srgb, var(--success) 8%, transparent
+    );
+}
+
+.admin-warning {
+    color: #eab308;
+    border: 1px solid #75611b;
+    border-radius: var(--radius);
+    background-color: rgba(234, 179, 8, 0.06);
+}
+
+.admin-status {
+    font-family: var(--font-mono);
+    border-radius: var(--radius);
+    font-size: 12px;
+}
+
+
+.admin-welcome {
+    background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--primary) 8%, var(--surface)),
+        var(--surface)
+    );
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+
+.admin-financial-real {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.admin-financial-simulated {
+    color: #a78bfa;
+    font-family: var(--font-mono);
+}
+
+
+.admin-progress {
+    background-color: var(--surface-hover, var(--border));
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+
+.admin-status-available {
+    color: var(--primary-hover);
+    background-color: color-mix(
+        in srgb, var(--primary) 10%, transparent
+    );
+    border: 1px solid var(--primary);
+}
+
+
+.admin-footer {
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+}
+
+
+
+.admin-status-active {
+    color: var(--primary-hover);
+    border: 1px solid var(--primary);
+    background-color: color-mix(
+        in srgb, var(--primary) 10%, transparent
+    );
+}
+
+.admin-status-inactive {
+    color: var(--error);
+    border: 1px solid var(--error);
+    background-color: color-mix(
+        in srgb, var(--error) 10%, transparent
+    );
+}
+
+.admin-metric-danger {
+    color: var(--error);
+    font-family: var(--font-mono);
+}
+
+
+
+.admin-empty {
+    background-color: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+}
+
+
+
+.admin-input:disabled,
+.admin-select:disabled,
+.admin-link:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+
+.admin-close {
+    color: var(--text-secondary);
+    transition: color 0.2s;
+}
+
+.admin-close:hover:not(:disabled) {
+    color: var(--error);
+}
+
+.admin-close:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+.admin-status-info {
+    color: #60a5fa;
+    border: 1px solid #1e40af;
+    background-color: rgba(59, 130, 246, 0.08);
+}
+
+
+.admin-status-warning {
+    color: #eab308;
+    border: 1px solid #75611b;
+    background-color: rgba(234, 179, 8, 0.08);
+}
+
+
+.admin-status-purple {
+    color: #a78bfa;
+    border: 1px solid #6d28d9;
+    background-color: rgba(139, 92, 246, 0.08);
+}
+
+
+.admin-metric-info {
+    color: #60a5fa;
+    font-family: var(--font-mono);
+}
+
+.admin-metric-warning {
+    color: #eab308;
+    font-family: var(--font-mono);
+}
+
+
+.admin-inner-card {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+
+.admin-info {
+    color: #a78bfa;
+    border: 1px solid #6d28d9;
+    border-radius: var(--radius);
+    background-color: rgba(139, 92, 246, 0.08);
+}
+
+
+
+.admin-status-orange {
+    color: #fb923c;
+    border: 1px solid #9a3412;
+    background-color: rgba(249, 115, 22, 0.08);
+}
+
+
+.admin-status-neutral {
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+}
+
+
+.admin-button-info,
+.admin-button-orange,
+.admin-button-neutral {
+    background-color: transparent;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    transition: background-color 0.2s, color 0.2s;
+    cursor: pointer;
+}
+
+.admin-button-info {
+    color: #60a5fa;
+    border: 1px solid #1e40af;
+}
+
+.admin-button-info:hover:not(:disabled) {
+    background-color: rgba(59, 130, 246, 0.15);
+}
+
+.admin-button-orange {
+    color: #fb923c;
+    border: 1px solid #9a3412;
+}
+
+.admin-button-orange:hover:not(:disabled) {
+    background-color: rgba(249, 115, 22, 0.15);
+}
+
+.admin-button-neutral {
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+.admin-button-neutral:hover:not(:disabled) {
+    background-color: var(--surface-hover, var(--surface));
+    color: var(--text);
+}
+
+.admin-button-info:disabled,
+.admin-button-orange:disabled,
+.admin-button-neutral:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+.admin-copy {
+    color: var(--text-secondary);
+    border-radius: var(--radius);
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.admin-copy:hover {
+    color: var(--primary-hover);
+    background-color: var(--surface);
+}
+
+
+.admin-finalized {
+    color: var(--text-secondary);
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.admin-order-catalog {
+    color: var(--primary-hover);
+    font-family: var(--font-mono);
+}
+
+.admin-order-custom {
+    color: #a78bfa;
+    font-family: var(--font-mono);
+}
