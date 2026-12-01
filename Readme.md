@@ -133,13 +133,6 @@ Os links deverão ser encaminhados em resposta ao e-mail recebido.
 
 **Prazo de entrega:** 3 dias úteis, contados a partir da data de envio do e-mail.
 
-## 11. Considerações finais
-
-Não esperamos uma aplicação de grande complexidade ou pronta para produção. Uma aplicação simples, funcional e bem estruturada será mais valorizada do que um projeto complexo e incompleto.
-
-Valorize a qualidade do código, a organização, a segurança e a clareza da documentação.
-
-A ideia do projeto é inteiramente sua. Queremos conhecer sua maneira de pensar, desenvolver e solucionar problemas.
 
 **Boa sorte e bom desenvolvimento!**
 
