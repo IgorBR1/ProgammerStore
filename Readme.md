@@ -453,9 +453,6 @@ artificial foram utilizadas como apoio técnico nas
 seguintes atividades:
 
 - Planejamento da arquitetura.
-- Organização da estrutura do projeto.
-- Consulta de conceitos e tecnologias.
-- Sugestões de implementação.
 - Revisão de código.
 - Identificação e resolução de erros.
 - Apoio na integração com o gateway de pagamentos.
